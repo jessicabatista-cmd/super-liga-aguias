@@ -199,9 +199,23 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .weeks{display:flex;justify-content:center;gap:1rem}
 .wk{flex:0 1 50rem;height:6.4rem;min-width:30rem}
 .wk .wr{text-align:right}
-.wk .wr b{font-size:1.8rem;line-height:1.1}
-.wk .wp{display:block;font-family:var(--head);font-size:1.2rem;letter-spacing:.05em;opacity:.85;margin-top:.3rem;white-space:nowrap}
+.wk .wr b{font-size:2rem;line-height:1.1}
+.wk .wp{display:block;font-family:var(--head);font-size:1.4rem;letter-spacing:.05em;opacity:.85;margin-top:.3rem;white-space:nowrap}
 .wk .wp i{font-style:normal;opacity:.6;margin:0 .3rem}
+
+/* cabeçalho centralizado e semanas sem caixas (texto limpo, centralizado) */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top .brand{grid-column:2;justify-content:center}
+.top .brand>div{text-align:center}
+.top .clock{grid-column:3;justify-self:end}
+.weeks{gap:6rem;align-items:flex-start}
+.wk,.wk.now,.wk.sen,.wk.boq{border:none;box-shadow:none;background:none;flex:0 1 auto;height:auto;min-width:0;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:.1rem 0;gap:.3rem}
+.wk .wn{display:flex;align-items:baseline;justify-content:center;gap:1rem;font-size:2.2rem}
+.wk .wn small{display:inline;margin:0;font-size:1.1rem}
+.wk .wr{text-align:center}
+.wk.now .wn{color:var(--yellow)}
+.wk.now .wr b{color:var(--yellow)}
+.wk .wp{margin-top:.2rem}
 
 /* fundo da Super Liga: dois raios Pronix frente a frente (branco × rosa), focos de luz e brilho no meio, sem imagens externas */
 #bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,200,0,.05),transparent 60%)}
