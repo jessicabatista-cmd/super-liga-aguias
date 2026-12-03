@@ -388,6 +388,70 @@ body.mk .mem .pt{font-size:2rem}
 /* nome do clã numa aba escura no alto do cartão */
 body.mk .team .tag>span:first-child{background:#070202;padding:.1rem 1.6rem .1rem 1.2rem;margin:-.5rem 0 0 -.5rem;border-bottom:.18rem solid var(--c);clip-path:polygon(0 0,100% 0,calc(100% - 1rem) 100%,0 100%)}
 
+/* =================== PRÔNIX KOMBAT: ilustração de fundo com as molduras (assets/arena2.jpg, 2000×1116) ===================
+   Tudo é posicionado em % da imagem, então o painel escala junto com ela em qualquer tela. */
+.mktag{display:none}
+body.mk4 #tv{background:url(assets/arena2.jpg) 0 0/100% 100% no-repeat,#080505;padding:0;gap:0}
+body.mk4 #bg,body.mk4 #mkdeco,body.mk4 .vs{display:none}
+body.mk4 .top{position:absolute;inset:0;display:block;height:auto;min-height:0;pointer-events:none}
+body.mk4 .top .brand{display:block}
+body.mk4 .top .brand>div{display:none}
+body.mk4 .top .brand img.mk{position:absolute;left:1.1%;top:1.6%;width:15rem;height:auto;filter:drop-shadow(0 .2rem .4rem #000)}
+body.mk4 .mktag{display:block;position:absolute;left:1.2%;top:6.6%;font-family:var(--head);font-weight:500;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 .1rem .3rem #000;z-index:3}
+/* rounds, à esquerda das asas do letreiro */
+body.mk4 .top .weeks{position:absolute;left:17%;top:1.3%;width:17.3%;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.35rem;padding:.5rem .8rem;background:rgba(6,2,2,.66);border:1px solid rgba(224,165,38,.5);pointer-events:none}
+body.mk4 .top .wk{flex-direction:row;flex-wrap:wrap;gap:.5rem;align-items:baseline;white-space:normal}
+body.mk4 .top .wk .wn{font-size:1.15rem;color:#e8c98a}
+body.mk4 .top .wk .wn small{display:none}
+body.mk4 .top .wk .wr b{font-size:1.05rem;color:#fff}
+body.mk4 .top .wk .wp{font-size:1rem;color:#e8c98a}
+body.mk4 .top .wk.now{flex-direction:column;gap:.1rem}
+body.mk4 .top .wk.now .wn{font-size:1.25rem;color:var(--mkgold)}
+body.mk4 .top .wk.now .wn small{display:inline;margin-left:.6rem;font-size:1rem;color:var(--mkgold)}
+body.mk4 .top .wk.now .wr{display:flex;gap:.8rem;align-items:baseline}
+body.mk4 .top .wk.now .wr b{font-size:1.3rem;color:#ff3b2f;text-shadow:0 0 .8rem rgba(255,59,47,.6)}
+/* contagem regressiva */
+body.mk4 .top .clock{position:absolute;left:85%;top:1.2%;width:12.9%;height:auto;padding:.5rem 1rem;justify-content:center;pointer-events:none}
+body.mk4 .top .clock .big{font-size:3.6rem}
+body.mk4 .top .clock .lbl{font-size:1.1rem}
+body.mk4 .top .clock .hms{font-size:1.05rem;color:var(--mkgold);opacity:1}
+/* os dois clãs sobre as molduras do fundo */
+body.mk4 .arena{position:absolute;inset:0;display:block;margin:0;z-index:2}
+body.mk4 .tw{position:absolute;display:block;filter:none;animation:none;top:33.87%;height:47.49%}
+body.mk4 .tw.sen{left:17.3%;width:17.7%}
+body.mk4 .tw.boq{left:65.35%;width:18.15%}
+body.mk4 .tw .team{position:absolute;inset:0;padding:0;border:0;border-image:none;clip-path:none;background:none;overflow:visible;box-shadow:none;display:block}
+body.mk4 .team>*{position:absolute}
+/* cabeçalho do clã: foto do líder, nome, pontos, barra de vida, troféu e medalhas */
+body.mk4 .mkh{left:0;right:0;top:0;height:11.7%}
+body.mk4 .mkh>*{position:absolute}
+body.mk4 .mkph{left:0;top:4%;width:16%;height:92%;border:.12rem solid var(--mkgold);overflow:hidden;background:#111}
+body.mk4 .mkph img,body.mk4 .mkph span{display:flex;width:100%;height:100%;object-fit:cover;object-position:center 15%;align-items:center;justify-content:center;font-family:var(--mkfont);font-size:1.6rem;color:var(--c)}
+body.mk4 .mkl1{left:18%;right:1%;top:0;height:40%;display:flex;align-items:center;justify-content:space-between}
+body.mk4 .mkname{font-family:var(--head);font-weight:700;font-size:1.05rem;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .1rem .25rem #000}
+body.mk4 .mkcl{display:flex;align-items:center;gap:.45rem;white-space:nowrap}
+body.mk4 .mktro{font-family:var(--head);font-weight:700;font-size:1rem;color:var(--mkgold)}
+body.mk4 .mkmed{display:flex;align-items:center;gap:.1rem;font-size:1.1rem}
+body.mk4 .mkmed .num{font-family:var(--mkfont);font-weight:400;font-size:1.9rem;line-height:1;color:var(--c);text-shadow:0 .15rem 0 #000}
+body.mk4 .mkl2{left:18%;right:1%;top:41%;height:22%;display:flex;justify-content:space-between;align-items:center;font-family:var(--head);font-weight:500;font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;text-shadow:0 .1rem .2rem #000}
+body.mk4 .mkl2 .y{color:#e8c98a}.mkl2 .y b{color:#ffd45a}
+body.mk4 .mkl2 .o{color:#ff9a4a}.mkl2 .o b{color:#ffb347}
+body.mk4 .mkbar{left:18%;right:1%;top:65%;height:28%;background:#33080c;border:.1rem solid var(--mkgold)}
+body.mk4 .mkbar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),#ffe066);transition:width .9s}
+/* lista: 11 espaços, um por linha desenhada no fundo */
+body.mk4 .mkrows{left:0;right:0;top:16.8%;height:83.1%;display:grid;grid-template-rows:repeat(11,1fr);row-gap:2.13%}
+body.mk4 .mkr{display:grid;grid-template-columns:12% 1fr 11.2%;column-gap:.8%;align-items:stretch;min-height:0}
+body.mk4 .mka{overflow:hidden;background:#111;display:flex}
+body.mk4 .mka img,body.mk4 .mka span{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:flex;align-items:center;justify-content:center;font-family:var(--mkfont);font-size:1.1rem;color:var(--c)}
+body.mk4 .mkn{display:flex;align-items:center;gap:.5rem;padding:0 .5rem;min-width:0;font-family:var(--head);font-weight:500;font-size:1.02rem;text-transform:uppercase;color:rgba(243,239,233,.9);white-space:nowrap;overflow:hidden;text-shadow:0 .1rem .2rem #000}
+body.mk4 .mkn .ap{font-weight:700;color:var(--c);font-size:1.1rem;overflow:hidden;text-overflow:ellipsis}
+body.mk4 .mkn .ld{font-family:var(--body);font-weight:700;font-size:.6rem;letter-spacing:.08em;background:var(--c);color:#000;padding:.05rem .35rem;flex:none}
+body.mk4 .mkp{display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--mkgold);text-shadow:0 .1rem .2rem #000}
+body.mk4 .mkp i{font-style:normal;font-size:.55rem;margin-left:.15rem;opacity:.75;color:#fff}
+body.mk4 .mkr.top1 .mkp{color:var(--c)}
+/* rodapé */
+body.mk4 .bottom{position:absolute;left:5%;right:5%;bottom:1%;height:4.6rem;z-index:3;background:rgba(6,2,2,.8)}
+
 /* cartão de comemoração: foto de quem pontuou, apelido em destaque, time e produto */
 #evt{padding:2rem 0}
 #evt .evbox{display:flex;align-items:center;justify-content:center;gap:3.5rem;padding:0 4rem}
@@ -408,6 +472,7 @@ body.mk .team .tag>span:first-child{background:#070202;padding:.1rem 1.6rem .1re
 <div id="tv" class="hide">
   <canvas id="fx"></canvas>
   <div id="bg"><div class="cone l"></div><div class="cone r"></div><div class="bolt l"></div><div class="bolt r"></div><div class="clash"></div><div class="spark"></div></div>
+  <div class="mktag">Vendas online na prática</div>
   <div id="mkdeco"><div class="flag sen"><div class="pole"></div><img src="assets/ban-senhora.png" alt=""></div><div class="flag boq"><div class="pole"></div><img src="assets/ban-boquinha.png" alt=""></div><img class="drag" src="assets/dragon.png" alt=""></div>
   <button id="fsbtn" title="Tela cheia (tecla F)">⛶ Tela cheia</button>
   <a id="admbtn" href="index.html?admin=1" title="Painel ADM">⚙ Painel ADM</a>
@@ -694,7 +759,7 @@ const TV = {prev: null, seen: new Set(), queue: [], busy: false, html: {}, final
 
 function initTV() {
   document.body.classList.add('tv');
-  if (MK) { document.body.classList.add('mk'); document.title = 'Prônix Kombat'; $('.brand h1').textContent = 'Prônix Kombat'; }
+  if (MK) { document.body.classList.add('mk', 'mk4'); document.title = 'Prônix Kombat'; $('.brand h1').textContent = 'Prônix Kombat'; $('.brand img.mk').src = '/metas/assets/pronix-light.svg'; }
   $('#tv').classList.remove('hide');
   fxInit();
   const emb = (() => { try { return parent !== window; } catch (e) { return false; } })(); const fs = () => { if (emb) { parent.postMessage({tvFs: 1}, location.origin); return; } try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); else document.exitFullscreen(); } catch (e) {} };
@@ -760,7 +825,7 @@ function renderTV(initial) {
     else if (x.estado === 'andamento') wr = `<b>Em disputa</b>`;
     else wr = `<b>Começa em ${dm(x.w.inicio)}</b>`;
     let placar = `<span class="wp">👵🏻 ${x.ps} pts <i>×</i> ${x.pb} pts 🫦</span>`;
-    if (MK) { wr = x.venc ? `<b>${TIMES[x.venc].nome.replace("Time ", "")} venceu</b>` : (x.origem === "empate" ? `<b>Empate</b>` : (x.estado === "andamento" ? `<b>Em disputa</b>` : `<b>Começa em ${dm(x.w.inicio)}</b>`)); placar = `<span class="wp">${x.ps} × ${x.pb}</span>`; }
+    if (MK) { wr = x.venc ? `<b>${TIMES[x.venc].nome.replace("Time ", "")} venceu</b>` : (x.origem === "empate" ? `<b>Empate</b>` : (x.estado === "andamento" ? `<b>Em disputa</b>` : `<b>Começa em ${dm(x.w.inicio)}</b>`)); placar = `<span class="wp">${x.estado === "andamento" ? x.ps + " PTS × " + x.pb + " PTS" : x.ps + " × " + x.pb}</span>`; }
     return `<div class="${cls}"><div class="wn">${esc(MK ? x.w.nome.replace(/semana/i, "Round") : x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
   }).join(''));
 
@@ -781,6 +846,15 @@ function renderTV(initial) {
     }).join('');
     const keep = el.querySelector('.num'), old = keep ? keep.dataset.v : null;
     el.classList.toggle('lead', lead);
+    if (MK) {
+      // visual Prônix Kombat: os textos entram por cima das molduras desenhadas no fundo
+      const rowsMk = mems.map(m => { const f = S.fotos[m.id], pts = M[m.id].sem; return `<div class="mkr${pts > 0 && pts === topPts ? " top1" : ""}"><div class="mka">${f ? `<img src="${f}" alt="">` : `<span>${esc(m.nome.replace("Dra. ", "")[0])}</span>`}</div><div class="mkn"><span class="mn">${esc(m.nome)}</span>${m.lider ? `<span class="ld">LÍDER</span>` : ""}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ""}</div><div class="mkp">${pts}<i>pts</i></div></div>`; }).join("");
+      const nomeL = lider ? (lider.apelido ? lider.nome + " “" + lider.apelido + "”" : lider.nome) : "";
+      el.classList.toggle("lead", lead);
+      el.innerHTML = `<div class="mkh"><div class="mkph">${foto ? `<img src="${foto}" alt="">` : `<span>${esc(ini)}</span>`}</div><div class="mkl1"><b class="mkname">${lead && !empate ? "👑 " : ""}${esc(nomeL)}</b><span class="mkcl"><span class="mktro">🏆 ${t.tro}</span><span class="mkmed">🎖️<b class="num" data-v="${old ?? 0}">${old ?? 0}</b></span></span></div><div class="mkl2"><span class="y">Pts na semana · <b>${t.pts}</b></span><span class="o">Próx. medalha em <b>${medP - t.resto} pt${medP - t.resto > 1 ? "s" : ""}</b></span></div><div class="mkbar"><i style="width:${Math.round(t.resto / medP * 100)}%"></i></div></div><div class="mkrows">${rowsMk}</div>`;
+      countTo(el.querySelector(".num"), t.med);
+      return;
+    }
     el.innerHTML = `
       <div class="tag"><span>${TIMES[k].nome} ${MK ? `<span class="em">${TIMES[k].emoji}</span>` : TIMES[k].emoji}</span><span class="tr">${empate ? (t.pts ? '<span class="crown">EMPATE</span>' : '') : lead ? '<span class="crown">👑 LIDERANDO</span>' : ''}<span>🏆 ${t.tro}</span></span></div>
       <div class="head2"><div class="leader"><div class="photo">${foto ? `<img src="${foto}" alt="">` : `<div>${esc(ini)}</div>`}</div>
