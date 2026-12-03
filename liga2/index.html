@@ -194,6 +194,19 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .mem .nm .ap{font-size:2.15rem;font-weight:700;color:var(--c);letter-spacing:.01em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .mem .nm .ld{align-self:center}
 .mem .pt{font-size:2.4rem}
+
+/* cartão de comemoração: foto de quem pontuou, apelido em destaque, time e produto */
+#evt{padding:2rem 0}
+#evt .evbox{display:flex;align-items:center;justify-content:center;gap:3.5rem;padding:0 4rem}
+#evt .evph{width:17rem;height:17rem;flex:none;border:.25rem solid var(--evc,var(--yellow));padding:.35rem;background:#111}
+#evt .evph img,#evt .evph div{width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:6rem;color:var(--evc,var(--yellow))}
+#evt .evtx{text-align:left;min-width:0}
+#evt .evlbl{font-family:var(--head);font-size:2rem;letter-spacing:.3em;text-transform:uppercase;color:var(--evc,var(--yellow))}
+#evt .k{margin-top:.4rem;white-space:nowrap}
+#evt .evnm{font-family:var(--head);font-size:2.2rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7;min-height:1em}
+#evt .s{margin-top:.6rem;font-size:3.6rem}
+#evt .s .val{font-size:4.6rem;margin-left:1.4rem}
+#evt .evem{font-size:5rem;vertical-align:middle;margin-right:.6rem}
 </style>
 </head>
 <body>
@@ -225,7 +238,7 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
     <div class="panel"><div class="slide" id="sl0"></div></div>
   </footer>
   <div class="flash" id="flash"></div>
-  <div id="evt"><span class="m" id="evm"></span><div class="k" id="evk"></div><div class="s" id="evs"></div></div>
+  <div id="evt"><div class="evbox"><div class="evph" id="evph"></div><div class="evtx"><div class="evlbl" id="evlbl"></div><div class="k" id="evk"></div><div class="evnm" id="evnm"></div><div class="s" id="evs"></div></div></div></div>
   <div id="final" class="hide"></div>
 </div>
 
@@ -532,9 +545,9 @@ function renderTV(initial) {
       if (TV.seen.has(p.id)) return; TV.seen.add(p.id);
       const m = byId[p.membro_id];
       if (p.cancelada || !m || p.pontos <= 0) return;
-      ev.push({kind: 'pts', time: m.time, who: nomeTV(m), txt: tipoTxt(p), pts: p.pontos});
+      ev.push({kind: 'pts', time: m.time, who: nomeTV(m), ap: m.apelido, foto: S.fotos[m.id], txt: tipoTxt(p), pts: p.pontos});
     });
-    TKEYS.forEach(k => { const a = TV.prev[k]; if (a && a.cur === cur && T[k].med > a.med) ev.push({kind: 'medalha', time: k, who: TIMES[k].nome, txt: 'conquistou uma medalha'}); });
+    TKEYS.forEach(k => { const a = TV.prev[k]; if (a && a.cur === cur && T[k].med > a.med) { const ld = S.mem.find(m => m.time === k && m.lider && m.ativo); ev.push({kind: 'medalha', time: k, who: ld ? ld.nome : TIMES[k].nome, ap: ld ? ld.apelido : null, foto: ld ? S.fotos[ld.id] : null, txt: 'conquistou uma medalha'}); } });
   }
   TV.prev = {}; TKEYS.forEach(k => TV.prev[k] = {med: T[k].med, cur});
 
@@ -619,11 +632,15 @@ function runQueue() {
   const col = TIMES[e.time].cor, root = $('#evt'), isMed = e.kind === 'medalha';
   root.style.setProperty('--evc', col);
   const cardMs = isMed ? 5200 : (TV.queue.length ? 3200 : 5200);
-  $('#evm').textContent = isMed ? '🎖️' : '⭐';
-  $('#evk').textContent = e.who;
+  const grande = e.ap || e.who, ini = (e.who || '?').replace('Dra. ', '').split(' ').map(x => x[0]).slice(0, 2).join('');
+  $('#evph').innerHTML = e.foto ? `<img src="${esc(e.foto)}" alt="">` : `<div>${esc(ini)}</div>`;
+  $('#evlbl').innerHTML = isMed ? 'Nova medalha 🎖️' : `Pontos · ${esc(TIMES[e.time].nome)} ${TIMES[e.time].emoji}`;
+  $('#evk').textContent = grande;
+  $('#evk').style.fontSize = (grande.length <= 9 ? 9.5 : grande.length <= 14 ? 7.4 : grande.length <= 20 ? 5.8 : 4.6) + 'rem'; // apelido longo diminui para caber
+  $('#evnm').textContent = e.ap ? e.who : '';
   $('#evs').innerHTML = isMed
-    ? `<span class="lbl">Nova medalha · ${esc(TIMES[e.time].nome)}</span>${esc(e.txt)}`
-    : `<span class="lbl">Pontos para o ${esc(TIMES[e.time].nome)}</span>${esc(e.txt)}<span class="val">+${e.pts} pts</span>`;
+    ? `<span class="evem">${TIMES[e.time].emoji}</span>${esc(TIMES[e.time].nome)} · ${esc(e.txt)}`
+    : `${esc(e.txt)}<span class="val">+${e.pts} pts</span>`;
   root.classList.add('on');
   const fl = $('#flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
   const el = $('#t-' + e.time); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
