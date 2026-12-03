@@ -34,8 +34,8 @@ iframe.on{opacity:1;pointer-events:auto;z-index:2}
 const P = new URLSearchParams(location.search);
 const num = (v, d) => { const n = parseInt(v); return n > 0 ? n : d; };
 const TELAS = [
-  {k: 'metas', el: document.getElementById('f-metas'), seg: num(P.get('metas'), 40)},
-  {k: 'liga2', el: document.getElementById('f-liga2'), seg: num(P.get('liga'), 40)}
+  {k: 'metas', el: document.getElementById('f-metas'), seg: num(P.get('metas'), 30)},
+  {k: 'liga2', el: document.getElementById('f-liga2'), seg: num(P.get('liga'), 30)}
 ];
 const so = P.get('so');
 let idx = 0, pausado = false, inicio = Date.now(), seguraAte = 0, primeiro = true;
