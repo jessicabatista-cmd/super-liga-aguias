@@ -152,7 +152,7 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .sb{background:transparent;border:1px solid rgba(255,255,255,.28);color:var(--bone);padding:.7rem .6rem;text-align:left;font-family:var(--head);font-size:1.1rem;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:.4rem}
 .sb small{font-family:var(--body);opacity:.65;font-size:.72rem}
 .sb.on{border-color:var(--yellow);background:rgba(255,200,0,.1)}
-.tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.tipos{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
 @media(max-width:760px){.tipos{grid-template-columns:1fr 1fr}}
 .tp{background:transparent;border:1px solid rgba(255,255,255,.28);color:var(--bone);padding:.9rem .5rem;font-family:var(--head);font-size:1.15rem;text-transform:uppercase}
 .tp small{display:block;font-family:var(--body);font-size:.75rem;opacity:.7;text-transform:none}
@@ -571,6 +571,8 @@ const TIPOS = {
   perf_anual:     {nome: 'Performance Anual'},
   perf_semestral: {nome: 'Performance Semestral'},
   hub_imersao:    {nome: 'Hub/Imersão'},
+  hub:            {nome: 'Hub'},
+  imersao:        {nome: 'Imersão'},
   ajuste:         {nome: 'Ajuste manual'}
 };
 const POLL_MS = 4000;
@@ -1078,11 +1080,12 @@ function renderAdm(soft) {
 }
 
 /* ---- regras de pontuação (espelham a função do banco) ---- */
+const isHI = t => t === 'hub' || t === 'imersao' || t === 'hub_imersao';
 function ptsRegra(tipo, valor) {
   const r = S.cfg.regras;
   if (tipo === 'perf_anual') return +r.perf_anual;
   if (tipo === 'perf_semestral') return +r.perf_semestral;
-  if (tipo === 'hub_imersao') {
+  if (isHI(tipo)) {
     if (valor == null || valor <= 0) return null;
     const fx = [...r.faixas].sort((a, b) => b.min - a.min).find(f => valor >= f.min);
     return fx ? +fx.pts : 1;
@@ -1098,7 +1101,7 @@ function faltaP() {
   const f = [];
   if (!A.sel) f.push('participante');
   if (!A.tipo) f.push('tipo de venda');
-  if (A.tipo === 'hub_imersao' && !(parseMoney(A.valor) > 0)) f.push('valor da venda de Hub/Imersão');
+  if (isHI(A.tipo) && !(parseMoney(A.valor) > 0)) f.push('valor da venda de ' + (A.tipo === 'hub' ? 'Hub' : 'Imersão'));
   if (A.tipo === 'ajuste' && !(ptsFinal() != null && ptsFinal() !== 0)) f.push('pontos do ajuste (pode ser negativo)');
   if (!/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(A.data || '') || !parseDataHora(A.data)) f.push('data e hora (dd/mm/aaaa hh:mm)');
   return f;
@@ -1127,12 +1130,13 @@ function paneP(C) {
       <div class="tipos">
         <button class="tp ${A.tipo === 'perf_anual' ? 'on' : ''}" data-tp="perf_anual">Performance Anual<small>${r.perf_anual} pontos</small></button>
         <button class="tp ${A.tipo === 'perf_semestral' ? 'on' : ''}" data-tp="perf_semestral">Performance Semestral<small>${r.perf_semestral} pontos</small></button>
-        <button class="tp ${A.tipo === 'hub_imersao' ? 'on' : ''}" data-tp="hub_imersao">Hub / Imersão<small>pontos pelo valor da venda</small></button>
+        <button class="tp ${A.tipo === 'hub' ? 'on' : ''}" data-tp="hub">Hub<small>pontos pelo valor da venda</small></button>
+        <button class="tp ${A.tipo === 'imersao' ? 'on' : ''}" data-tp="imersao">Imersão<small>pontos pelo valor da venda</small></button>
         <button class="tp ${A.tipo === 'ajuste' ? 'on' : ''}" data-tp="ajuste">Ajuste manual<small>dar ou tirar pontos</small></button>
       </div>
       <p class="help" style="margin-top:.4rem">Hub/Imersão: ${faixaTxt}.</p>
       <div class="row r4" style="margin-top:.4rem">
-        <div><label>Valor da venda (R$)${A.tipo === 'hub_imersao' ? ' *' : ''}</label><input id="vl" inputmode="decimal" placeholder="ex: 2900 ou 2.900,00" value="${esc(A.valor)}"></div>
+        <div><label>Valor da venda (R$)${isHI(A.tipo) ? ' *' : ''}</label><input id="vl" inputmode="decimal" placeholder="ex: 2900 ou 2.900,00" value="${esc(A.valor)}"></div>
         <div><label>Pontos ${A.tipo === 'ajuste' ? '*' : '(opcional: altera o automático)'}</label><input id="pt" inputmode="numeric" placeholder="${A.tipo === 'ajuste' ? 'ex: 2 ou -1' : (ptsFinal() ?? 'automático')}" value="${esc(A.pontos)}"></div>
         <div><label>Data e hora * <a href="#" id="agora" style="text-transform:none;letter-spacing:0;color:var(--yellow);margin-left:.4rem">agora</a></label><input id="dt" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="dd/mm/aaaa hh:mm" value="${esc(A.data)}"></div>
         <div><label>Observação</label><input id="ob" value="${esc(A.obs)}" placeholder="opcional"></div>
@@ -1155,7 +1159,7 @@ function paneP(C) {
     $('#reg').disabled = true;
     try {
       const manual = A.pontos !== '' && !isNaN(parseInt(A.pontos)) ? parseInt(A.pontos) : null;
-      await rpc('liga2_add_pontos', {p_pin: A.pin, p_membro: A.sel, p_tipo: A.tipo, p_valor: A.tipo === 'hub_imersao' ? parseMoney(A.valor) : (parseMoney(A.valor) || null), p_pontos: manual, p_data: parseDataHora(A.data), p_obs: A.obs.trim() || null});
+      await rpc('liga2_add_pontos', {p_pin: A.pin, p_membro: A.sel, p_tipo: A.tipo, p_valor: isHI(A.tipo) ? parseMoney(A.valor) : (parseMoney(A.valor) || null), p_pontos: manual, p_data: parseDataHora(A.data), p_obs: A.obs.trim() || null});
       toast('✅ ' + C.byId[A.sel].nome + ': ' + ptsFinal() + ' pts registrados!');
       A.tipo = null; A.valor = ''; A.pontos = ''; A.data = ''; A.obs = '';
       await refresh();
