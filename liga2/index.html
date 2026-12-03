@@ -252,7 +252,7 @@ const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
 const HDR = {apikey: KEY, Authorization: 'Bearer ' + KEY};
 const TIMES = {
   senhora:  {nome: 'Time Senhora',  emoji: '👵🏻', cls: 'sen', cor: '#ffffff'},
-  boquinha: {nome: 'Time Boquinha', emoji: '👄', cls: 'boq', cor: '#ff4d9d'}
+  boquinha: {nome: 'Time Boquinha', emoji: '🫦', cls: 'boq', cor: '#ff4d9d'}
 };
 const TKEYS = ['senhora', 'boquinha'];
 const TIPOS = {
@@ -544,7 +544,7 @@ function renderTV(initial) {
     let wr;
     if (x.venc) wr = `<b>${TIMES[x.venc].nome}</b>venceu · +${x.trofeus} 🏆`;
     else if (x.origem === 'empate') wr = `<b>${x.ms} × ${x.mb}</b>empate · disputa extra`;
-    else if (x.estado === 'andamento') wr = `<b>👵🏻 ${x.ms} × ${x.mb} 👄</b>em disputa`;
+    else if (x.estado === 'andamento') wr = `<b>👵🏻 ${x.ms} × ${x.mb} 🫦</b>em disputa`;
     else wr = `<b>—</b>a começar`;
     return `<div class="${cls}"><div class="wn">${esc(x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · vale ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}</div></div>`;
   }).join(''));
@@ -736,7 +736,7 @@ function renderAdm(soft) {
   root.innerHTML = `
     <div class="ah"><img src="${LOGO}" alt=""><h1>Super Liga <em>Águias</em> · ADM</h1><span class="sp"></span>
       <span class="sync">👤 ${esc(A.me ? A.me.nome : '')}</span><a href="./" target="_blank">abrir telão ↗</a><a href="../tv/" target="_blank">TV alternada ↗</a><a href="../metas/?admin=1">painel de metas ↗</a><a href="#" id="lo">sair</a></div>
-    <p class="help" style="margin-bottom:.6rem">${esc(wk.w.nome)} (${dm(wk.w.inicio)} a ${dm(wk.w.fim)}) · ${C.medP} pontos = 1 medalha · troféus: 👵🏻 ${C.tro.senhora} × ${C.tro.boquinha} 👄</p>
+    <p class="help" style="margin-bottom:.6rem">${esc(wk.w.nome)} (${dm(wk.w.inicio)} a ${dm(wk.w.fim)}) · ${C.medP} pontos = 1 medalha · troféus: 👵🏻 ${C.tro.senhora} × ${C.tro.boquinha} 🫦</p>
     <div class="sc">${TKEYS.map(k => `<div class="scb" style="--c:${TIMES[k].cor}"><small>${TIMES[k].nome} ${TIMES[k].emoji}</small><b>${C.T[k].med} 🎖️ <span style="font-size:1.1rem;opacity:.65">${C.T[k].pts} pts · 🏆 ${C.T[k].tro}</span></b><small>faltam ${C.medP - C.T[k].resto} pts para a próxima medalha</small></div>`).join('')}</div>
     <div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div id="pane"></div>`;
@@ -874,11 +874,11 @@ async function saveSemanas(semanas) {
 function paneS(C) {
   const estTxt = {futura: 'a começar', andamento: 'em andamento', encerrada: 'encerrada'};
   $('#pane').innerHTML = `
-    <div class="card"><h2>Troféus</h2><p style="font-size:1.4rem;font-family:var(--head)">👵🏻 Time Senhora <b style="color:var(--yellow)">${C.tro.senhora} 🏆</b> &nbsp;×&nbsp; <b style="color:var(--yellow)">${C.tro.boquinha} 🏆</b> Time Boquinha 👄</p>
+    <div class="card"><h2>Troféus</h2><p style="font-size:1.4rem;font-family:var(--head)">👵🏻 Time Senhora <b style="color:var(--yellow)">${C.tro.senhora} 🏆</b> &nbsp;×&nbsp; <b style="color:var(--yellow)">${C.tro.boquinha} 🏆</b> Time Boquinha 🫦</p>
       <p class="help" style="margin-top:.4rem">Semanas 1 e 2 valem 1 troféu e a semana 3 vale 2 (edite em Regras). ${C.final ? (C.tro.senhora === C.tro.boquinha ? '<b>Empate no total: desempate em janeiro.</b>' : '<b>Liga encerrada.</b>') : (C.pendente ? '<b style="color:var(--yellow)">Há semana empatada: defina o vencedor da disputa extra abaixo.</b>' : 'O troféu da semana entra quando ela termina.')}</p></div>
     ${C.weeks.map(x => `<div class="card wkcard ${x.venc ? TIMES[x.venc].cls.replace('sen', 'sen').replace('boq', 'boq') : ''}">
       <h2>${esc(x.w.nome)} · ${dm(x.w.inicio)} a ${dm(x.w.fim)} · vale ${trofeusTxt(x.trofeus)} <span class="badge" style="margin-left:.4rem">${estTxt[x.estado]}</span></h2>
-      <div class="row r3"><div><small class="help">Time Senhora 👵🏻</small><br><b style="font-size:1.5rem;font-family:var(--head)">${x.ps} pts · ${x.ms} 🎖️</b></div><div><small class="help">Time Boquinha 👄</small><br><b style="font-size:1.5rem;font-family:var(--head)">${x.pb} pts · ${x.mb} 🎖️</b></div>
+      <div class="row r3"><div><small class="help">Time Senhora 👵🏻</small><br><b style="font-size:1.5rem;font-family:var(--head)">${x.ps} pts · ${x.ms} 🎖️</b></div><div><small class="help">Time Boquinha 🫦</small><br><b style="font-size:1.5rem;font-family:var(--head)">${x.pb} pts · ${x.mb} 🎖️</b></div>
       <div><label>Vencedor da semana</label><select data-vw="${x.i}"><option value="">Automático (mais medalhas)</option>${TKEYS.map(k => `<option value="${k}" ${x.w.vencedor === k ? 'selected' : ''}>${TIMES[k].nome}</option>`).join('')}</select></div></div>
       <p class="help" style="margin-top:.5rem">${x.venc ? `Vencedor: <b>${TIMES[x.venc].nome}</b>${x.origem === 'manual' ? ' (definido no ADM)' : ''}.` : (x.origem === 'empate' ? '<b style="color:var(--yellow)">Empate em medalhas: faça a disputa extra e escolha o vencedor ao lado.</b>' : 'Sem vencedor ainda.')}</p></div>`).join('')}`;
   $('#pane').querySelectorAll('[data-vw]').forEach(s => s.onchange = async () => {
