@@ -237,6 +237,10 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 
 /* topo: título no canto esquerdo, semanas no meio (sem ocupar uma linha própria) e relógio à direita */
 .top{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center}
+body:not(.mk) .top{grid-template-columns:1fr auto 1fr}
+body:not(.mk) .top .weeks{grid-column:1;grid-row:1}
+body:not(.mk) .top .brand{grid-column:2;grid-row:1;justify-content:center}
+body:not(.mk) .top .clock{grid-column:3;grid-row:1;justify-self:end}
 .top .brand{grid-column:auto;justify-content:flex-start}
 .top .brand>div{text-align:left}
 .top .clock{grid-column:auto;justify-self:auto}
