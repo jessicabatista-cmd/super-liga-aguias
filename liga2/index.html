@@ -524,7 +524,7 @@ body.mk4 .bottom{position:absolute;left:5%;right:5%;bottom:.5%;height:3.8rem;z-i
 const SB = 'https://kngsracetmwrpqueqsoj.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtuZ3NyYWNldG13cnBxdWVxc29qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyMDM4MTgsImV4cCI6MjEwMzc3OTgxOH0.orP3sqwKrQZqotGC02ap8h1lH_xxtMIyt2yyqyG13Sk';
 const HDR = {apikey: KEY, Authorization: 'Bearer ' + KEY};
-const MK = !/[?&]tema=pronix/.test(location.search); // tema Mortal Kombat (padrão da TV); ?tema=pronix volta ao visual Pronix
+const MK = /[?&]tema=mk/.test(location.search); // tema Mortal Kombat (opcional: ?tema=mk); o padrão é o visual Pronix
 const TIMES = {
   senhora:  {nome: 'Time Senhora',  emoji: '👵🏻', cls: 'sen', cor: MK ? '#ff4a3d' : '#ffffff'},
   boquinha: {nome: 'Time Boquinha', emoji: '🫦', cls: 'boq', cor: MK ? '#b45cff' : '#ff4d9d'}
