@@ -195,6 +195,14 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .mem .nm .ld{align-self:center}
 .mem .pt{font-size:2.4rem}
 
+/* faixa das semanas centralizada: só semana atual e as que passaram */
+.weeks{display:flex;justify-content:center;gap:1rem}
+.wk{flex:0 1 50rem;height:6.4rem;min-width:30rem}
+.wk .wr{text-align:right}
+.wk .wr b{font-size:1.8rem;line-height:1.1}
+.wk .wp{display:block;font-family:var(--head);font-size:1.2rem;letter-spacing:.05em;opacity:.85;margin-top:.3rem;white-space:nowrap}
+.wk .wp i{font-style:normal;opacity:.6;margin:0 .3rem}
+
 /* fundo da Super Liga: dois raios Pronix frente a frente (branco × rosa), focos de luz e brilho no meio, sem imagens externas */
 #bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,200,0,.05),transparent 60%)}
 #bg .cone{position:absolute;top:-15%;width:62%;height:150%;filter:blur(8px)}
@@ -570,14 +578,17 @@ function renderTV(initial) {
   TV.prev = {}; TKEYS.forEach(k => TV.prev[k] = {med: T[k].med, cur});
 
   // faixa das 3 semanas
-  setHtml('#weeks', weeks.map(x => {
-    const cls = ['wk', x.estado === 'andamento' ? 'now' : '', x.estado === 'futura' ? 'fut' : '', x.venc ? TIMES[x.venc].cls : ''].join(' ');
+  // só aparecem as semanas que já começaram (a atual e as que passaram, com vencedor e pontos); as próximas surgem quando iniciarem
+  let visiveis = weeks.filter(x => x.estado !== 'futura'); if (!visiveis.length) visiveis = [weeks[0]];
+  setHtml('#weeks', visiveis.map(x => {
+    const cls = ['wk', x.estado === 'andamento' ? 'now' : '', x.venc ? TIMES[x.venc].cls : ''].join(' ');
     let wr;
-    if (x.venc) wr = `<b>${TIMES[x.venc].nome}</b>venceu · +${x.trofeus} 🏆`;
-    else if (x.origem === 'empate') wr = `<b>${x.ms} × ${x.mb}</b>empate · disputa extra`;
-    else if (x.estado === 'andamento') wr = `<b>👵🏻 ${x.ms} × ${x.mb} 🫦</b>em disputa`;
-    else wr = `<b>—</b>a começar`;
-    return `<div class="${cls}"><div class="wn">${esc(x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · vale ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}</div></div>`;
+    if (x.venc) wr = `<b>${TIMES[x.venc].nome} venceu · +${x.trofeus} 🏆</b>`;
+    else if (x.origem === 'empate') wr = `<b>Empate · disputa extra</b>`;
+    else if (x.estado === 'andamento') wr = `<b>Em disputa</b>`;
+    else wr = `<b>Começa em ${dm(x.w.inicio)}</b>`;
+    const placar = `<span class="wp">👵🏻 ${x.ps} pts · ${x.ms} 🎖️ <i>×</i> ${x.mb} 🎖️ · ${x.pb} pts 🫦</span>`;
+    return `<div class="${cls}"><div class="wn">${esc(x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · vale ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
   }).join(''));
 
   // cartões dos times
