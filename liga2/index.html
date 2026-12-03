@@ -242,7 +242,7 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .top .clock{grid-column:auto;justify-self:auto}
 .top .brand h1{font-size:4.2rem}
 .top .brand img.mk{height:4.6rem}
-.top .weeks{min-width:0;justify-content:flex-start;gap:1.8rem;align-items:center}
+.top .weeks{align-self:stretch;min-width:0;justify-content:flex-start;gap:1.8rem;align-items:center}
 .top .wk{min-width:0;white-space:nowrap}
 .top .wk{align-items:flex-start}
 .top .wk .wn{font-size:1.7rem}
@@ -271,11 +271,11 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .vs span{position:relative;z-index:2;width:auto;height:auto;border:none;border-radius:0;background:none;display:flex;align-items:center;justify-content:center;font-size:5.4rem;font-weight:700;letter-spacing:.02em;color:#fff;transform:skewX(-10deg);-webkit-text-stroke:.2rem #3a2600;paint-order:stroke fill;text-shadow:0 0 .6rem rgba(255,255,255,.9),0 0 1.8rem rgba(255,200,0,.95),0 0 3.4rem rgba(255,120,0,.8);animation:vspulse 1.3s ease-in-out infinite alternate}
 @keyframes vspulse{from{transform:skewX(-10deg) scale(1)}to{transform:skewX(-10deg) scale(1.14)}}
 .arena{grid-template-columns:1fr 12rem 1fr}
-body:not(.mk) .top .wk,body:not(.mk) .top .wk.now{border:1px solid var(--line);border-left:.35rem solid var(--yellow);background:rgba(255,255,255,.04);padding:.5rem 2.2rem .5rem 1.6rem;height:100%;justify-content:center}
-.top .wk .wn{font-size:2.3rem}
-.top .wk .wn small{font-size:1.2rem}
-.top .wk .wr b{font-size:2rem}
-.top .wk .wp{font-size:1.6rem}
+body:not(.mk) .top .wk,body:not(.mk) .top .wk.now{border:1px solid var(--line);border-left:.35rem solid var(--yellow);background:rgba(255,255,255,.04);padding:.3rem 2rem .3rem 1.4rem;height:100%;align-self:stretch;box-sizing:border-box;justify-content:center;gap:.05rem}
+.top .wk .wn{font-size:2rem;line-height:1.05}
+.top .wk .wn small{font-size:1.05rem}
+.top .wk .wr b{font-size:1.7rem;line-height:1.05}
+.top .wk .wp{font-size:1.4rem;line-height:1.1;margin-top:0}
 
 /* =================== TEMA MORTAL KOMBAT (padrão na TV; ?tema=pronix volta ao visual Pronix) ===================
    A fonte do jogo não é oficial: coloque o arquivo em liga2/assets/mk.ttf para usá-la; sem ele entra a Metal Mania (Google Fonts). */
