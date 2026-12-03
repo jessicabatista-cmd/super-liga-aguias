@@ -179,6 +179,21 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .sync{font-size:.8rem;opacity:.8}
 .wkcard{border-left:5px solid var(--line)}
 .wkcard.sen{border-left-color:var(--sen)}.wkcard.boq{border-left-color:var(--boq)}
+
+/* TV: cabeçalho do time mais compacto (líder à esquerda, medalhas à direita) para dar espaço à lista de participantes */
+.head2{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.4rem 0 .1rem}
+.head2 .leader{margin:0}
+.head2 .score{margin:0}
+.head2 .score .num{font-size:8.4rem}
+.head2 .score .medal{font-size:4.4rem}
+.prog{margin:.1rem 0 .6rem}
+.roster{padding-top:.1rem}
+.mem{flex:1 1 0;max-height:5.2rem;min-height:2.8rem;gap:1rem}
+.mem .av{max-height:4.2rem;min-height:2.4rem}
+.mem .nm{display:flex;align-items:baseline;gap:.7rem;font-size:1.95rem;font-weight:500;color:rgba(243,239,233,.82);overflow:hidden}
+.mem .nm .ap{font-size:2.15rem;font-weight:700;color:var(--c);letter-spacing:.01em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.mem .nm .ld{align-self:center}
+.mem .pt{font-size:2.4rem}
 </style>
 </head>
 <body>
@@ -546,16 +561,16 @@ function renderTV(initial) {
     const rows = mems.map(m => {
       const f = S.fotos[m.id], pts = M[m.id].sem, i2 = m.nome.replace('Dra. ', '').split(' ').map(x => x[0]).slice(0, 2).join('');
       return `<div class="mem ${pts > 0 && pts === topPts ? 'top1' : ''}"><div class="av">${f ? `<img src="${f}" alt="">` : `<div>${esc(i2)}</div>`}</div>
-        <div class="nm">${esc(m.nome)}${m.lider ? '<span class="ld">LÍDER</span>' : ''}${m.apelido ? `<small>“${esc(m.apelido)}”</small>` : ''}</div>
+        <div class="nm"><span>${esc(m.nome)}</span>${m.lider ? '<span class="ld">LÍDER</span>' : ''}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}</div>
         <div class="pt">${pts}<i>pts</i></div></div>`;
     }).join('');
     const keep = el.querySelector('.num'), old = keep ? keep.dataset.v : null;
     el.classList.toggle('lead', lead);
     el.innerHTML = `
       <div class="tag"><span>${TIMES[k].nome} ${TIMES[k].emoji}</span><span class="tr">${empate ? (t.pts ? '<span class="crown">EMPATE</span>' : '') : lead ? '<span class="crown">👑 LIDERANDO</span>' : ''}<span>🏆 ${t.tro}</span></span></div>
-      <div class="leader"><div class="photo">${foto ? `<img src="${foto}" alt="">` : `<div>${esc(ini)}</div>`}</div>
+      <div class="head2"><div class="leader"><div class="photo">${foto ? `<img src="${foto}" alt="">` : `<div>${esc(ini)}</div>`}</div>
         <div><small>Líder do time</small><b>${lider ? esc(lider.nome_completo ? lider.nome_completo.replace(/"([^"]*)"/g, '“$1”') : lider.nome) : ''}</b></div></div>
-      <div class="score"><span class="num" data-v="${old ?? 0}">${old ?? 0}</span><span class="medal">🎖️</span></div>
+      <div class="score"><span class="num" data-v="${old ?? 0}">${old ?? 0}</span><span class="medal">🎖️</span></div></div>
       <div class="prog"><div class="pl"><span>Pontos na semana · <b>${t.pts} pts</b></span><span>próxima medalha em <b>${medP - t.resto} pts</b></span></div><div class="track"><i style="width:${Math.round(t.resto / medP * 100)}%"></i></div></div>
       <div class="roster">${rows}</div>`;
     countTo(el.querySelector('.num'), t.med);
