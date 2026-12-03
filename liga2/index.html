@@ -11,6 +11,7 @@ if (location.pathname === '/liga2' || location.pathname === '/liga2/index.html')
 <link rel="icon" href="/metas/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
 <style>
 :root{
   --yellow:#ffc800; --yellow-d:#e6b200; --black:#0b0b0b; --graphite:#2c2c35; --slate:#3d3c51; --indigo:#62608e; --violet:#8249da; --bone:#f3efe9;
@@ -255,6 +256,50 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 @keyframes boltglow{to{filter:drop-shadow(0 0 2.2rem rgba(255,200,0,.95))}}
 .vs span{position:relative;z-index:2;width:5.6rem;height:5.6rem;border-radius:50%;background:#0b0b0b;border:.22rem solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:var(--yellow);transform:none;animation:none;text-shadow:none}
 
+/* =================== TEMA MORTAL KOMBAT (padrão na TV; ?tema=pronix volta ao visual Pronix) ===================
+   A fonte do jogo não é oficial: coloque o arquivo em liga2/assets/mk.ttf para usá-la; sem ele entra a Metal Mania (Google Fonts). */
+@font-face{font-family:'MK';src:url(assets/mk.ttf) format('truetype');font-display:swap}
+body.mk{--mkred:#b3121c;--mkgold:#e0a526;--mkfont:'MK','Metal Mania','Pirata One',var(--head)}
+body.mk #tv{background:#080505}
+body.mk #bg{background:radial-gradient(ellipse at 50% 115%,rgba(179,18,28,.38),transparent 58%)}
+body.mk #bg .bolt,body.mk #bg .cone{display:none}
+body.mk #bg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px),repeating-linear-gradient(25deg,rgba(0,0,0,.25) 0 3px,transparent 3px 13px);opacity:.7}
+body.mk #bg::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-10%;height:42%;background:radial-gradient(ellipse at 50% 100%,rgba(255,110,30,.4),rgba(179,18,28,.18) 45%,transparent 72%);animation:mkfire 2.6s ease-in-out infinite alternate}
+@keyframes mkfire{from{opacity:.55;transform:scaleY(.9)}to{opacity:1;transform:scaleY(1.08)}}
+body.mk #bg .clash{background:linear-gradient(180deg,transparent,rgba(224,165,38,.75) 30%,rgba(179,18,28,.9) 70%,transparent);box-shadow:0 0 3rem 1rem rgba(179,18,28,.3)}
+body.mk #bg .spark{background-image:radial-gradient(circle,rgba(255,130,40,.8) 0 2px,transparent 2.6px),radial-gradient(circle,rgba(179,18,28,.7) 0 1.5px,transparent 2.2px);opacity:.45}
+/* letras: título e números na fonte do tema; nomes seguem legíveis */
+body.mk .brand h1{font-family:var(--mkfont);font-weight:400;font-size:3.6rem;letter-spacing:.05em;color:var(--mkgold);text-shadow:0 .2rem 0 #5a0b0f,0 0 1.8rem rgba(179,18,28,.75)}
+body.mk .brand h1 em{color:#fff}
+body.mk .brand p{color:#e8c98a}
+body.mk .team .tag,body.mk .score .num,body.mk .head2 .score .num,body.mk .wk .wn,body.mk .clock .big,body.mk #evt .k,body.mk #final .k,body.mk #final .w{font-family:var(--mkfont);font-weight:400}
+body.mk .team .tag{font-size:2.3rem;letter-spacing:.04em}
+body.mk .head2 .score .num{font-size:7.6rem;text-shadow:0 .3rem 0 rgba(0,0,0,.6),0 0 2rem color-mix(in srgb,var(--c) 55%,transparent)}
+body.mk .clock{border-color:rgba(224,165,38,.5);border-left-color:var(--mkred)}
+body.mk .clock .big{color:var(--mkgold)}
+body.mk .mem .pt{font-family:var(--mkfont);font-weight:400;font-size:2.2rem}
+/* cartões com cantos cortados e moldura dourada */
+body.mk .team{border:1px solid rgba(224,165,38,.5);border-top:.35rem solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 11%,transparent),rgba(10,5,5,.84) 42%);clip-path:polygon(0 0,calc(100% - 1.8rem) 0,100% 1.8rem,100% 100%,1.8rem 100%,0 calc(100% - 1.8rem))}
+body.mk .photo{border-color:var(--mkgold)}
+body.mk .mem{border-bottom-color:rgba(224,165,38,.16)}
+/* barra de pontos vira barra de vida */
+body.mk .prog .track{height:1.7rem;border:.15rem solid var(--mkgold);background:#3a0a0e;clip-path:polygon(.9rem 0,100% 0,calc(100% - .9rem) 100%,0 100%)}
+body.mk .prog .track i{background:linear-gradient(90deg,#d4a017,#ffe066);box-shadow:0 0 1rem rgba(255,224,102,.5)}
+body.mk .prog .pl b{color:var(--mkgold)}
+/* abas dos rounds */
+body.mk .top .wk .wn{font-size:1.6rem;letter-spacing:.06em}
+body.mk .wk.now .wn,body.mk .wk.now .wr b{color:#ff4a3d;text-shadow:0 0 1rem rgba(255,74,61,.55)}
+/* comemorações: impacto e tremor */
+body.mk #evt{border-top-color:var(--mkred);border-bottom-color:var(--mkred);background:rgba(8,3,3,.95)}
+body.mk #evt.on{animation:mkshake .55s ease-out}
+@keyframes mkshake{0%{transform:translate(0,-50%) scale(1.08)}15%{transform:translate(-1.2rem,-50%) scale(1)}30%{transform:translate(1rem,-50%)}45%{transform:translate(-.7rem,-50%)}60%{transform:translate(.5rem,-50%)}100%{transform:translate(0,-50%)}}
+body.mk #evt .evlbl{color:var(--mkgold);letter-spacing:.2em}
+body.mk #evt .k{text-shadow:0 .3rem 0 #3a0a0e,0 0 2.4rem color-mix(in srgb,var(--evc) 50%,transparent)}
+body.mk #final .k{font-size:7rem;color:var(--mkgold);text-shadow:0 .3rem 0 #5a0b0f,0 0 3rem rgba(179,18,28,.8)}
+body.mk #final .w{text-shadow:0 .4rem 0 #3a0a0e}
+body.mk .flash{background:#b3121c}
+body.mk .bottom .lab{border-left-color:var(--mkred);color:var(--mkgold)}
+
 /* cartão de comemoração: foto de quem pontuou, apelido em destaque, time e produto */
 #evt{padding:2rem 0}
 #evt .evbox{display:flex;align-items:center;justify-content:center;gap:3.5rem;padding:0 4rem}
@@ -337,6 +382,7 @@ const TIPOS = {
 };
 const POLL_MS = 4000;
 const LOGO = '/metas/assets/pronix-mark.svg';
+const MK = !/[?&]tema=pronix/.test(location.search); // tema Mortal Kombat (padrão da TV); ?tema=pronix volta ao visual Pronix
 
 /* ================= UTIL ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -557,7 +603,7 @@ function rain(colors, n) {
 const TV = {prev: null, seen: new Set(), queue: [], busy: false, html: {}, finalShown: false};
 
 function initTV() {
-  document.body.classList.add('tv');
+  document.body.classList.add('tv'); if (MK) document.body.classList.add('mk');
   $('#tv').classList.remove('hide');
   fxInit();
   const emb = (() => { try { return parent !== window; } catch (e) { return false; } })(); const fs = () => { if (emb) { parent.postMessage({tvFs: 1}, location.origin); return; } try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); else document.exitFullscreen(); } catch (e) {} };
@@ -623,7 +669,7 @@ function renderTV(initial) {
     else if (x.estado === 'andamento') wr = `<b>Em disputa</b>`;
     else wr = `<b>Começa em ${dm(x.w.inicio)}</b>`;
     const placar = `<span class="wp">👵🏻 ${x.ps} pts <i>×</i> ${x.pb} pts 🫦</span>`;
-    return `<div class="${cls}"><div class="wn">${esc(x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
+    return `<div class="${cls}"><div class="wn">${esc(MK ? x.w.nome.replace(/semana/i, "Round") : x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
   }).join(''));
 
   // cartões dos times
@@ -698,7 +744,7 @@ function runQueue() {
   const cardMs = isMed ? 5200 : (TV.queue.length ? 3200 : 5200);
   const grande = e.ap || e.who, ini = (e.who || '?').replace('Dra. ', '').split(' ').map(x => x[0]).slice(0, 2).join('');
   $('#evph').innerHTML = e.foto ? `<img src="${esc(e.foto)}" alt="">` : `<div>${esc(ini)}</div>`;
-  $('#evlbl').innerHTML = isMed ? 'Nova medalha 🎖️' : `Pontos · ${esc(TIMES[e.time].nome)} ${TIMES[e.time].emoji}`;
+  $('#evlbl').innerHTML = isMed ? (MK ? 'Finish him! 🎖️' : 'Nova medalha 🎖️') : `${MK ? 'Round ' + (curWeek() + 1) + ' · ' : 'Pontos · '}${esc(TIMES[e.time].nome)} ${TIMES[e.time].emoji}`;
   $('#evk').textContent = grande;
   $('#evk').style.fontSize = (grande.length <= 9 ? 9.5 : grande.length <= 14 ? 7.4 : grande.length <= 20 ? 5.8 : 4.6) + 'rem'; // apelido longo diminui para caber
   $('#evnm').textContent = e.ap ? e.who : '';
@@ -720,7 +766,8 @@ function checkFinal(C) {
   const a = C.tro.senhora, b = C.tro.boquinha, win = a === b ? null : (a > b ? 'senhora' : 'boquinha');
   box.classList.remove('hide');
   box.style.setProperty('--evc', win ? TIMES[win].cor : '#ffc800');
-  box.innerHTML = `<div class="k">🏆 Super Liga Águias</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>`;
+  const perfeita = win && (win === 'senhora' ? b : a) === 0;
+  box.innerHTML = MK ? `<div class="k">${win ? (perfeita ? 'Flawless victory' : 'Victory') : 'Draw'}</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão da Super Liga Águias' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>` : `<div class="k">🏆 Super Liga Águias</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>`;
   if (!TV.finalShown) { TV.finalShown = true; setInterval(() => rain(['#ffc800', win ? TIMES[win].cor : '#fff', '#fff'], 18), 700); }
 }
 
