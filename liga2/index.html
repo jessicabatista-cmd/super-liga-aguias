@@ -645,7 +645,8 @@ function rain(colors, n) {
 const TV = {prev: null, seen: new Set(), queue: [], busy: false, html: {}, finalShown: false};
 
 function initTV() {
-  document.body.classList.add('tv'); if (MK) document.body.classList.add('mk');
+  document.body.classList.add('tv');
+  if (MK) { document.body.classList.add('mk'); document.title = 'Prônix Kombat'; $('.brand h1').textContent = 'Prônix Kombat'; }
   $('#tv').classList.remove('hide');
   fxInit();
   const emb = (() => { try { return parent !== window; } catch (e) { return false; } })(); const fs = () => { if (emb) { parent.postMessage({tvFs: 1}, location.origin); return; } try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); else document.exitFullscreen(); } catch (e) {} };
@@ -809,7 +810,7 @@ function checkFinal(C) {
   box.classList.remove('hide');
   box.style.setProperty('--evc', win ? TIMES[win].cor : '#ffc800');
   const perfeita = win && (win === 'senhora' ? b : a) === 0;
-  box.innerHTML = MK ? `<div class="k">${win ? (perfeita ? 'Flawless victory' : 'Victory') : 'Draw'}</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão da Super Liga Águias' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>` : `<div class="k">🏆 Super Liga Águias</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>`;
+  box.innerHTML = MK ? `<div class="k">${win ? (perfeita ? 'Flawless victory' : 'Victory') : 'Draw'}</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão do Prônix Kombat' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>` : `<div class="k">🏆 Super Liga Águias</div><div class="w">${win ? TIMES[win].nome + ' ' + TIMES[win].emoji : 'Empate!'}</div><div class="s">${win ? 'campeão' : 'desempate em janeiro'} · ${a} 🏆 × ${b} 🏆</div>`;
   if (!TV.finalShown) { TV.finalShown = true; setInterval(() => rain(['#ffc800', win ? TIMES[win].cor : '#fff', '#fff'], 18), 700); }
 }
 
