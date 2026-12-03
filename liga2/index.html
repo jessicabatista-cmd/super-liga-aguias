@@ -880,7 +880,7 @@ function renderTV(initial) {
     const rows = mems.map(m => {
       const f = S.fotos[m.id], pts = M[m.id].sem, i2 = m.nome.replace('Dra. ', '').split(' ').map(x => x[0]).slice(0, 2).join('');
       return `<div class="mem ${pts > 0 && pts === topPts ? 'top1' : ''}"><div class="av">${f ? `<img src="${f}" alt="">` : `<div>${esc(i2)}</div>`}</div>
-        <div class="nm"><span>${esc(m.nome)}</span>${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}</div>
+        <div class="nm">${/^Dra\. /.test(m.nome) ? `<span class="ap" style="margin:0 .5rem 0 0">Dra.</span><span>${esc(m.nome.replace(/^Dra\. /, ''))}</span>` : `<span>${esc(m.nome)}</span>`}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}</div>
         <div class="pt">${pts}<i>pts</i></div></div>`;
     }).join('');
     const keep = el.querySelector('.num'), old = keep ? keep.dataset.v : null;
