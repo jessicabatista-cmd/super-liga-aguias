@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/metas", "destination": "/metas/", "permanent": false }
+    { "source": "/metas", "destination": "/metas/", "permanent": false },
+    { "source": "/liga2", "destination": "/liga2/", "permanent": false },
+    { "source": "/tv", "destination": "/tv/", "permanent": false }
   ]
 }

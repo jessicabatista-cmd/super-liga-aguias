@@ -759,11 +759,11 @@ function initTV() {
   document.body.classList.add('tv');
   $('#tv').classList.remove('hide');
   fxInit();
-  const fs = () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); else document.exitFullscreen(); } catch (e) {} };
-  const enterFs = () => { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); } catch (e) {} };
+  const emb = (() => { try { return parent !== window; } catch (e) { return false; } })(); const fs = () => { if (emb) { parent.postMessage({tvFs: 1}, location.origin); return; } try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); else document.exitFullscreen(); } catch (e) {} };
+  const enterFs = () => { if (emb) return; try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); } catch (e) {} };
   let first = true;
-  addEventListener('click', e => { enableSound(); if (e.target.id === 'fsbtn') { fs(); return; } if (first) { first = false; enterFs(); } });
-  addEventListener('keydown', e => { enableSound(); if (e.key === 'f' || e.key === 'F') fs(); });
+  addEventListener('click', e => { enableSound(); if (emb) parent.postMessage({tvClick: 1}, location.origin); if (e.target.id === 'fsbtn') { fs(); return; } if (first) { first = false; enterFs(); } });
+  addEventListener('keydown', e => { enableSound(); if (emb) parent.postMessage({tvClick: 1}, location.origin); if (e.key === 'f' || e.key === 'F') fs(); });
   document.addEventListener('mousemove', () => { document.body.classList.add('showcursor'); clearTimeout(TV.ct); TV.ct = setTimeout(() => document.body.classList.remove('showcursor'), 2500); });
   if (S.cfg) renderTV(true);
   tick();
@@ -888,6 +888,7 @@ function runQueue() {
     ? `<span class="lbl">Estrela conquistada · ${esc(sqn)}</span>${esc(e.txt)}${e.est > 0 ? `<span class="val">★ ${fmtEst(e.est)}</span>` : ''}`
     : `<span class="lbl">Nova venda · ${esc(sqn)}</span>${esc(e.txt)}${e.valor > 0 ? `<span class="val">${fmtMoney(e.valor)}</span>` : ''}`;
   root.classList.add('on');
+  try { if (parent !== window) parent.postMessage({tvEvento: 'metas', hold: cardMs + 2000}, location.origin); } catch (x) {} // na TV alternada, traz esta tela para a frente
   const fl = $('#flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
   const el = $('#sq-' + e.cargo); if (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   if (isMeta) { sfxEstrela(); starParts(['#ffc800', '#ffe27a', '#ffffff', col], 60); confetti([col, '#ffc800', '#ffffff', '#ff8a1f'], 120); setTimeout(() => { starParts(['#ffc800', '#ffe27a'], 40); confetti([col, '#ffc800'], 70); }, 900); }
@@ -1119,6 +1120,7 @@ async function tvRoletaProx() {
     RLT.lista = g.slices.map(id => byId[id]).filter(Boolean); RLT.rot = -Math.PI / 2; RLT.dest = null;
     desenhaRoda(cv, RLT.lista, RLT.rot, null);
     box.classList.remove('hide'); requestAnimationFrame(() => box.classList.add('on'));
+    try { if (parent !== window) parent.postMessage({tvEvento: 'metas', hold: 40000}, location.origin); } catch (x) {} // na TV alternada, segura esta tela durante o giro
     try { tone(392, 0, .18, 'triangle', .1); tone(523, .16, .18, 'triangle', .1); tone(659, .32, .3, 'triangle', .1); } catch (e) {}
     await wait(1400);
     await new Promise(ok => rltAnima(g, byId, ok, cv));

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>
+// /tv (sem a barra final) quebraria os caminhos relativos: manda para /tv/
+if (location.pathname === '/tv' || location.pathname === '/tv/index.html') location.replace('/tv/' + location.search + location.hash);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV Águias</title>
+<link rel="icon" href="/metas/assets/favicon.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#0b0b0b;overflow:hidden;cursor:none}
+body.showcursor{cursor:default}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b0b0b;opacity:0;pointer-events:none;transition:opacity .7s ease;z-index:1}
+iframe.on{opacity:1;pointer-events:auto;z-index:2}
+#bar{position:fixed;left:0;right:0;bottom:0;height:.28rem;z-index:5;background:transparent;pointer-events:none}
+#bar i{display:block;height:100%;width:0;background:#ffc800;opacity:.8}
+#ctl{position:fixed;left:1rem;bottom:1rem;z-index:6;display:flex;gap:.4rem;opacity:0;transition:opacity .2s}
+#ctl:hover{opacity:1}
+#ctl::before{content:"";position:absolute;left:-1rem;right:-1rem;top:-2.5rem;bottom:-1rem}
+#ctl button{font:600 .9rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .9rem;border:1px solid #ffc800;background:rgba(0,0,0,.75);color:#ffc800;cursor:pointer}
+</style>
+</head>
+<body>
+<iframe id="f-metas" src="/metas/" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<iframe id="f-liga2" src="/liga2/" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<div id="bar"><i id="barI"></i></div>
+<div id="ctl"><button id="bPrev">◀ Anterior</button><button id="bPause">⏸ Pausar</button><button id="bNext">Próxima ▶</button></div>
+<script>
+// TV alternada: revezamento entre o painel de metas e a Super Liga.
+// Parâmetros opcionais: ?metas=30&liga=20 (segundos de cada tela) e ?so=metas ou ?so=liga2 (fixa uma tela)
+const P = new URLSearchParams(location.search);
+const num = (v, d) => { const n = parseInt(v); return n > 0 ? n : d; };
+const TELAS = [
+  {k: 'metas', el: document.getElementById('f-metas'), seg: num(P.get('metas'), 25)},
+  {k: 'liga2', el: document.getElementById('f-liga2'), seg: num(P.get('liga'), 25)}
+];
+const so = P.get('so');
+let idx = 0, pausado = false, inicio = Date.now(), seguraAte = 0, primeiro = true;
+const barI = document.getElementById('barI');
+
+function mostrar(i) {
+  idx = (i + TELAS.length) % TELAS.length;
+  TELAS.forEach((t, j) => t.el.classList.toggle('on', j === idx));
+  inicio = Date.now();
+}
+function proxima(passo) { mostrar(idx + (passo || 1)); }
+if (so && TELAS.some(t => t.k === so)) { idx = TELAS.findIndex(t => t.k === so); pausado = true; }
+mostrar(idx);
+
+// avança sozinho (a barra fina amarela embaixo mostra o tempo da tela atual)
+setInterval(() => {
+  const t = TELAS[idx], dur = t.seg * 1000, now = Date.now();
+  barI.style.width = pausado ? '0' : Math.min(100, (now - inicio) / dur * 100) + '%';
+  if (pausado || now < seguraAte) return;
+  if (now - inicio >= dur) proxima(1);
+}, 250);
+
+// as telas avisam quando aparece uma venda, pontuação ou roleta: a tela do evento vai para a frente e segura
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data) return;
+  const d = e.data;
+  if (d.tvEvento) {
+    const j = TELAS.findIndex(t => t.k === d.tvEvento);
+    if (j >= 0) { if (j !== idx) mostrar(j); seguraAte = Math.max(seguraAte, Date.now() + (d.hold || 9000)); }
+  }
+  if (d.tvClick) ativaSom();
+  if (d.tvFs) tela();
+});
+function ativaSom() {
+  TELAS.forEach(t => { try { t.el.contentWindow.enableSound(); } catch (x) {} });
+  if (primeiro) { primeiro = false; entraTela(); }
+}
+function entraTela() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); } catch (e) {} }
+function tela() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); else document.exitFullscreen(); } catch (e) {} }
+
+addEventListener('click', ativaSom);
+addEventListener('keydown', e => {
+  ativaSom();
+  if (e.key === 'f' || e.key === 'F') tela();
+  else if (e.key === 'ArrowRight') { proxima(1); seguraAte = 0; }
+  else if (e.key === 'ArrowLeft') { proxima(-1); seguraAte = 0; }
+  else if (e.key === ' ') { pausado = !pausado; inicio = Date.now(); e.preventDefault(); }
+});
+document.getElementById('bNext').onclick = () => { proxima(1); seguraAte = 0; };
+document.getElementById('bPrev').onclick = () => { proxima(-1); seguraAte = 0; };
+document.getElementById('bPause').onclick = e => { pausado = !pausado; inicio = Date.now(); e.target.textContent = pausado ? '▶ Retomar' : '⏸ Pausar'; };
+let ct; document.addEventListener('mousemove', () => { document.body.classList.add('showcursor'); clearTimeout(ct); ct = setTimeout(() => document.body.classList.remove('showcursor'), 2500); });
+
+// atualiza sozinho quando sai uma versão nova desta página
+(async () => {
+  const hash = async () => { const t = await (await fetch(location.pathname, {cache: 'no-store'})).text(); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
+  let ver = null; try { ver = await hash(); } catch (e) {}
+  setInterval(async () => { try { const h = await hash(); if (ver != null && h !== ver) location.reload(); } catch (e) {} }, 300000);
+})();
+</script>
+</body>
+</html>
