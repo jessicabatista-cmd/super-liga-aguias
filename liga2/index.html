@@ -54,7 +54,7 @@ body.tv.showcursor{cursor:default}
 .wk.sen .wr b{color:var(--sen)}.wk.boq .wr b{color:var(--boq)}
 .wk.sen{border-left:.35rem solid var(--sen)}.wk.boq{border-left:.35rem solid var(--boq)}
 
-.arena{flex:1;min-height:0;display:grid;grid-template-columns:1fr 6rem 1fr}
+.arena{flex:1;min-height:0;display:grid;grid-template-columns:1fr 9rem 1fr}
 .vs{display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:3.4rem;color:var(--yellow)}
 .vs span{transform:skewX(-15deg)}
 .team{--c:var(--sen);position:relative;display:flex;flex-direction:column;min-height:0;padding:1rem 1.5rem 1rem;
@@ -234,6 +234,27 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 #bg .spark{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,200,0,.5) 0 1.5px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.5px);background-size:230px 190px,170px 260px;background-position:0 0,60px 90px;opacity:.28;animation:spark 26s linear infinite}
 @keyframes spark{to{background-position:0 -190px,60px -170px}}
 
+/* topo: título no canto esquerdo, semanas no meio (sem ocupar uma linha própria) e relógio à direita */
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center}
+.top .brand{grid-column:auto;justify-content:flex-start}
+.top .brand>div{text-align:left}
+.top .clock{grid-column:auto;justify-self:auto}
+.top .brand h1{font-size:4.2rem}
+.top .brand img.mk{height:4.6rem}
+.top .weeks{min-width:0;justify-content:center;gap:1.8rem;align-items:center}
+.top .wk{min-width:0;white-space:nowrap}
+.top .wk{align-items:flex-start}
+.top .wk .wn{font-size:1.7rem}
+.top .wk .wn small{font-size:.9rem}
+.top .wk .wr b{font-size:1.5rem}
+.top .wk .wp{font-size:1.15rem;margin-top:.1rem}
+
+/* VS vira um raio no meio da tela: liga os dois times (branco → rosa) */
+.vs{position:relative;display:flex;align-items:center;justify-content:center}
+.vs .bolt2{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1.1rem rgba(255,200,0,.65));animation:boltglow 2.6s ease-in-out infinite alternate}
+@keyframes boltglow{to{filter:drop-shadow(0 0 2.2rem rgba(255,200,0,.95))}}
+.vs span{position:relative;z-index:2;width:5.6rem;height:5.6rem;border-radius:50%;background:#0b0b0b;border:.22rem solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:var(--yellow);transform:none;animation:none;text-shadow:none}
+
 /* cartão de comemoração: foto de quem pontuou, apelido em destaque, time e produto */
 #evt{padding:2rem 0}
 #evt .evbox{display:flex;align-items:center;justify-content:center;gap:3.5rem;padding:0 4rem}
@@ -262,15 +283,15 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
       <img class="mk" src="/metas/assets/pronix-mark.svg" alt="">
       <div><h1>Super Liga <em>Águias</em></h1><p id="periodo">Pronix · Time Comercial</p></div>
     </div>
+    <section class="weeks" id="weeks"></section>
     <div class="clock">
       <div class="big" id="dias">–</div>
       <div><div class="lbl" id="dlbl">dias para<br>fechar a semana</div><div class="hms" id="hms"></div></div>
     </div>
   </header>
-  <section class="weeks" id="weeks"></section>
   <section class="arena">
     <article class="team sen" id="t-senhora"></article>
-    <div class="vs"><span>VS</span></div>
+    <div class="vs"><svg class="bolt2" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffc800"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient></defs><path d="M64 0 L8 72 H42 L26 130 L92 46 H56 L84 0 Z" fill="url(#bg2)"/></svg><span>VS</span></div>
     <article class="team boq" id="t-boquinha"></article>
   </section>
   <footer class="bottom">
@@ -597,12 +618,12 @@ function renderTV(initial) {
   setHtml('#weeks', visiveis.map(x => {
     const cls = ['wk', x.estado === 'andamento' ? 'now' : '', x.venc ? TIMES[x.venc].cls : ''].join(' ');
     let wr;
-    if (x.venc) wr = `<b>${TIMES[x.venc].nome} venceu · +${x.trofeus} 🏆</b>`;
+    if (x.venc) wr = `<b>${TIMES[x.venc].nome.replace('Time ', '')} venceu · +${x.trofeus} 🏆</b>`;
     else if (x.origem === 'empate') wr = `<b>Empate · disputa extra</b>`;
     else if (x.estado === 'andamento') wr = `<b>Em disputa</b>`;
     else wr = `<b>Começa em ${dm(x.w.inicio)}</b>`;
-    const placar = `<span class="wp">👵🏻 ${x.ps} pts · ${x.ms} 🎖️ <i>×</i> ${x.mb} 🎖️ · ${x.pb} pts 🫦</span>`;
-    return `<div class="${cls}"><div class="wn">${esc(x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · vale ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
+    const placar = `<span class="wp">👵🏻 ${x.ps} pts <i>×</i> ${x.pb} pts 🫦</span>`;
+    return `<div class="${cls}"><div class="wn">${esc(x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
   }).join(''));
 
   // cartões dos times
@@ -634,7 +655,7 @@ function renderTV(initial) {
 
   // cabeçalho
   const wk = weeks[cur];
-  $('#periodo').textContent = 'Pronix · Time Comercial · ' + wk.w.nome + ' · ' + dm(wk.w.inicio) + ' a ' + dm(wk.w.fim);
+  $('#periodo').textContent = 'Pronix · Time Comercial';
 
   // últimas pontuações
   const evs = S.pts.filter(p => !p.cancelada && byId[p.membro_id]).slice(0, 4).map(p => {
