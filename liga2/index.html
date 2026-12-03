@@ -866,14 +866,14 @@ function renderTV(initial) {
     const rows = mems.map(m => {
       const f = S.fotos[m.id], pts = M[m.id].sem, i2 = m.nome.replace('Dra. ', '').split(' ').map(x => x[0]).slice(0, 2).join('');
       return `<div class="mem ${pts > 0 && pts === topPts ? 'top1' : ''}"><div class="av">${f ? `<img src="${f}" alt="">` : `<div>${esc(i2)}</div>`}</div>
-        <div class="nm"><span>${esc(m.nome)}</span>${m.lider ? '<span class="ld">LÍDER</span>' : ''}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}</div>
+        <div class="nm"><span>${esc(m.nome)}</span>${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}</div>
         <div class="pt">${pts}<i>pts</i></div></div>`;
     }).join('');
     const keep = el.querySelector('.num'), old = keep ? keep.dataset.v : null;
     el.classList.toggle('lead', lead);
     if (MK) {
       // visual Prônix Kombat: os textos entram por cima das molduras desenhadas no fundo
-      const rowsMk = mems.map(m => { const f = S.fotos[m.id], pts = M[m.id].sem; return `<div class="mkr${pts > 0 && pts === topPts ? " top1" : ""}"><div class="mka">${f ? `<img src="${f}" alt="">` : `<span>${esc(m.nome.replace("Dra. ", "")[0])}</span>`}</div><div class="mkn"><span class="mn">${esc(m.nome)}</span>${m.lider ? `<span class="ld">LÍDER</span>` : ""}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ""}</div><div class="mkp">${pts}<i>pts</i></div></div>`; }).join("");
+      const rowsMk = mems.map(m => { const f = S.fotos[m.id], pts = M[m.id].sem; return `<div class="mkr${pts > 0 && pts === topPts ? " top1" : ""}"><div class="mka">${f ? `<img src="${f}" alt="">` : `<span>${esc(m.nome.replace("Dra. ", "")[0])}</span>`}</div><div class="mkn"><span class="mn">${esc(m.nome)}</span>${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ""}</div><div class="mkp">${pts}<i>pts</i></div></div>`; }).join("");
       const nomeL = lider ? (lider.apelido ? lider.nome + " “" + lider.apelido + "”" : lider.nome) : "";
       el.classList.toggle("lead", lead);
       el.innerHTML = `<div class="mkh"><div class="mkph">${foto ? `<img src="${foto}" alt="">` : `<span>${esc(ini)}</span>`}</div><div class="mkl1"><b class="mkname">${lead && !empate ? "👑 " : ""}${esc(nomeL)}</b><span class="mkcl"><span class="mktro">🏆 ${t.tro}</span><span class="mkmed">🎖️<b class="num" data-v="${old ?? 0}">${old ?? 0}</b></span></span></div><div class="mkl2"><span class="y">Pts na semana · <b>${t.pts}</b></span><span class="o">Próx. medalha em <b>${medP - t.resto} pt${medP - t.resto > 1 ? "s" : ""}</b></span></div><div class="mkbar"><i style="width:${Math.round(t.resto / medP * 100)}%"></i></div></div><div class="mkrows">${rowsMk}</div>`;
