@@ -341,6 +341,53 @@ body.mk .bottom{background:rgba(8,3,3,.72);border-color:rgba(224,165,38,.5)}
 body.mk .slogan{display:flex;align-items:center;padding:0 2.2rem;font-family:var(--mkfont);font-style:italic;font-size:2.1rem;color:#fff;text-transform:uppercase;white-space:nowrap;text-shadow:0 .15rem 0 #000}
 body.mk .slogan em{color:#ff3b2f;margin-left:.6rem;font-style:italic}
 
+/* ---- MK, versão 3: bandeiras, medalhão do dragão e moldura incandescente (como na referência) ---- */
+.tw{display:contents}
+#mkdeco{display:none}
+body.mk #mkdeco{display:block;position:absolute;inset:0;pointer-events:none;z-index:1}
+body.mk .top,body.mk .weeks,body.mk .arena,body.mk .bottom{z-index:2}
+body.mk .flag{position:absolute;width:14.3rem}
+body.mk .flag img{display:block;width:100%;height:auto;filter:drop-shadow(0 .5rem 1rem rgba(0,0,0,.8))}
+body.mk .flag.sen{left:10.2rem;top:8.7rem}
+body.mk .flag.boq{right:9.2rem;top:9.5rem}
+body.mk .flag .pole{position:absolute;top:-.9rem;left:-1.6rem;right:-1.6rem;height:1.1rem;border-radius:.5rem;background:linear-gradient(180deg,#8a7448,#3a2e1a 55%,#1c150b);box-shadow:0 .3rem .8rem rgba(0,0,0,.7);z-index:1}
+body.mk .flag.sen .pole{transform:rotate(9deg);transform-origin:left center}
+body.mk .flag.boq .pole{transform:rotate(-9deg);transform-origin:right center}
+body.mk .drag{position:absolute;left:50%;top:12.4rem;width:13rem;height:auto;margin-left:-6.5rem;z-index:3;filter:drop-shadow(0 0 1.4rem rgba(255,90,10,.6))}
+/* topo mais compacto: nome do torneio e uma linha com os rounds; o resto da faixa fica para as bandeiras */
+body.mk .top .brand>div{grid-row:1}
+body.mk .top .weeks{grid-row:2;gap:2.4rem}
+body.mk .top .wk{flex-direction:row;align-items:center;gap:.8rem;padding:0}
+body.mk .top .wk .wn{font-size:1.45rem}
+body.mk .top .wk .wn small{display:none}
+body.mk .top .wk .wr{display:flex;align-items:baseline;gap:.7rem;text-align:left}
+body.mk .top .wk .wr b{font-size:1.35rem}
+body.mk .top .wk .wp{display:inline;margin:0;font-size:1.2rem}
+body.mk .arena{margin-top:12rem}
+/* moldura incandescente dos clãs (o brilho fica no invólucro .tw porque o corte dos cantos esconderia a sombra) */
+body.mk .tw{display:flex;min-height:0;filter:drop-shadow(0 0 .45rem var(--c)) drop-shadow(0 0 1.5rem color-mix(in srgb,var(--c) 50%,transparent));animation:lavaglow 3.2s ease-in-out infinite alternate}
+body.mk .tw.sen{--c:#ff4a3d}
+body.mk .tw.boq{--c:#b45cff}
+@keyframes lavaglow{to{filter:drop-shadow(0 0 .7rem var(--c)) drop-shadow(0 0 2.3rem color-mix(in srgb,var(--c) 70%,transparent))}}
+body.mk .tw .team{flex:1;min-width:0;border:.3rem solid transparent;border-image:linear-gradient(135deg,var(--c) 0%,#3a0508 28%,color-mix(in srgb,var(--c) 75%,#ff8a00) 52%,#2a0406 78%,var(--c) 100%) 1;clip-path:polygon(0 2rem,2rem 0,calc(100% - 2rem) 0,100% 2rem,100% calc(100% - 2rem),calc(100% - 2rem) 100%,2rem 100%,0 calc(100% - 2rem));background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,rgba(8,3,3,.8)),rgba(8,3,3,.88) 40%)}
+/* tamanhos enxutos para caber os 9 participantes dentro da moldura */
+body.mk .top .weeks{text-shadow:0 .1rem .3rem #000,0 0 .8rem rgba(0,0,0,.9)}
+body.mk .team{padding:.7rem 1.3rem .6rem}
+body.mk .head2{margin:.25rem 0 0}
+body.mk .head2 .score .num{font-size:5.6rem}
+body.mk .head2 .score .medal{font-size:3.4rem}
+body.mk .photo{width:5rem;height:5rem}
+body.mk .leader b{font-size:1.6rem}
+body.mk .prog{margin:.1rem 0 .4rem}
+body.mk .prog .pl{margin-bottom:.2rem}
+body.mk .mem{min-height:2.1rem;gap:.8rem}
+body.mk .mem .av{min-height:1.9rem;max-height:3rem}
+body.mk .mem .nm{font-size:1.7rem}
+body.mk .mem .nm .ap{font-size:1.85rem}
+body.mk .mem .pt{font-size:2rem}
+/* nome do clã numa aba escura no alto do cartão */
+body.mk .team .tag>span:first-child{background:#070202;padding:.1rem 1.6rem .1rem 1.2rem;margin:-.5rem 0 0 -.5rem;border-bottom:.18rem solid var(--c);clip-path:polygon(0 0,100% 0,calc(100% - 1rem) 100%,0 100%)}
+
 /* cartão de comemoração: foto de quem pontuou, apelido em destaque, time e produto */
 #evt{padding:2rem 0}
 #evt .evbox{display:flex;align-items:center;justify-content:center;gap:3.5rem;padding:0 4rem}
@@ -361,6 +408,7 @@ body.mk .slogan em{color:#ff3b2f;margin-left:.6rem;font-style:italic}
 <div id="tv" class="hide">
   <canvas id="fx"></canvas>
   <div id="bg"><div class="cone l"></div><div class="cone r"></div><div class="bolt l"></div><div class="bolt r"></div><div class="clash"></div><div class="spark"></div></div>
+  <div id="mkdeco"><div class="flag sen"><div class="pole"></div><img src="assets/ban-senhora.png" alt=""></div><div class="flag boq"><div class="pole"></div><img src="assets/ban-boquinha.png" alt=""></div><img class="drag" src="assets/dragon.png" alt=""></div>
   <button id="fsbtn" title="Tela cheia (tecla F)">⛶ Tela cheia</button>
   <a id="admbtn" href="index.html?admin=1" title="Painel ADM">⚙ Painel ADM</a>
   <div id="offline" class="hide">sem conexão — tentando de novo…</div>
@@ -376,9 +424,9 @@ body.mk .slogan em{color:#ff3b2f;margin-left:.6rem;font-style:italic}
     </div>
   </header>
   <section class="arena">
-    <article class="team sen" id="t-senhora"></article>
+    <div class="tw sen"><article class="team sen" id="t-senhora"></article></div>
     <div class="vs"><svg class="bolt2" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ffc800"/><stop offset="1" stop-color="#ff4d9d"/></linearGradient></defs><path d="M64 0 L8 72 H42 L26 130 L92 46 H56 L84 0 Z" fill="url(#bg2)"/></svg><span>VS</span></div>
-    <article class="team boq" id="t-boquinha"></article>
+    <div class="tw boq"><article class="team boq" id="t-boquinha"></article></div>
   </section>
   <footer class="bottom">
     <div class="lab">Últimas pontuações</div>
@@ -711,7 +759,8 @@ function renderTV(initial) {
     else if (x.origem === 'empate') wr = `<b>Empate · disputa extra</b>`;
     else if (x.estado === 'andamento') wr = `<b>Em disputa</b>`;
     else wr = `<b>Começa em ${dm(x.w.inicio)}</b>`;
-    const placar = `<span class="wp">👵🏻 ${x.ps} pts <i>×</i> ${x.pb} pts 🫦</span>`;
+    let placar = `<span class="wp">👵🏻 ${x.ps} pts <i>×</i> ${x.pb} pts 🫦</span>`;
+    if (MK) { wr = x.venc ? `<b>${TIMES[x.venc].nome.replace("Time ", "")} venceu</b>` : (x.origem === "empate" ? `<b>Empate</b>` : (x.estado === "andamento" ? `<b>Em disputa</b>` : `<b>Começa em ${dm(x.w.inicio)}</b>`)); placar = `<span class="wp">${x.ps} × ${x.pb}</span>`; }
     return `<div class="${cls}"><div class="wn">${esc(MK ? x.w.nome.replace(/semana/i, "Round") : x.w.nome)}<small>${dm(x.w.inicio)} a ${dm(x.w.fim)} · ${trofeusTxt(x.trofeus)}</small></div><div class="wr">${wr}${placar}</div></div>`;
   }).join(''));
 
