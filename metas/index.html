@@ -776,7 +776,7 @@ function initTV() {
   fetch('assets/musica-venda.mp3', {method: 'HEAD'}).then(r => { if (!r.ok) customMusic = false; }).catch(() => { customMusic = false; }); // sem arquivo próprio: usa o jingle
   setInterval(async () => { try { const h = await pageHash(); if (TV.ver != null && h !== TV.ver && !TV.busy && !TV.queue.length) location.reload(); } catch (e) {} }, 120000);
   loadAll(true).then(() => renderTV(true)).catch(() => $('#offline').classList.remove('hide'));
-  tvRoletaInit();
+  if (ROLETA_ATIVA) tvRoletaInit();
 }
 
 function setHtml(sel, html) { if (TV.html[sel] === html) return; TV.html[sel] = html; $(sel).innerHTML = html; }
@@ -1000,6 +1000,8 @@ S.giros = [];
 async function loadGiros() {
   try { S.giros = await api('metas_roleta_giros?select=id,venda_id,seq,entregue,item_id,metas_roleta_itens(texto,tipo,repete)&order=seq&limit=5000'); } catch (e) {}
 }
+// ROLETA DESATIVADA por enquanto: para reativar, troque false por true (nada é apagado do banco)
+const ROLETA_ATIVA = false;
 const RLT = {itens: null, rot: -Math.PI / 2, busy: false, venda: null, nome: '', tipo: '', lista: [], ult: null, dest: null};
 const RLT_COR = {premio: ['#ffc800', '#3fb984', '#ff9a3c', '#4ec3e0', '#c6f432'], prenda: ['#e0533d', '#8249da', '#d6489d', '#62608e', '#b3472f']};
 function giroFinal(vendaId) {
@@ -1010,8 +1012,8 @@ function roletaBadge(s) {
   if (s.cancelada) return '';
   const g = giroFinal(s.id);
   const it = g && g.metas_roleta_itens;
-  if (!g) return ` <button class="btn sm sec" data-rg="${s.id}" type="button">🎰 Girar roleta</button>`;
-  if (it && it.repete) return ` <span class="badge" style="background:var(--indigo)">🔁 gire novamente</span> <button class="btn sm sec" data-rg="${s.id}" type="button">🎰 Girar de novo</button>`;
+  if (!g) return ROLETA_ATIVA ? ` <button class="btn sm sec" data-rg="${s.id}" type="button">🎰 Girar roleta</button>` : '';
+  if (it && it.repete) return ` <span class="badge" style="background:var(--indigo)">🔁 gire novamente</span>` + (ROLETA_ATIVA ? ` <button class="btn sm sec" data-rg="${s.id}" type="button">🎰 Girar de novo</button>` : '');
   const cor = it && it.tipo === 'prenda' ? 'var(--err)' : 'var(--ok)';
   return ` <span class="badge" style="background:${cor}">${it && it.tipo === 'prenda' ? '😈' : '🎁'} ${esc(it ? it.texto : '')}</span>`;
 }
@@ -1046,6 +1048,7 @@ function desenhaRoda(c, L, rot, destId) {
   x.setTransform(1, 0, 0, 1, 0, 0);
 }
 async function abrirRoleta(vendaId, nome, tipo) {
+  if (!ROLETA_ATIVA) return;
   RLT.venda = vendaId; RLT.nome = nome; RLT.tipo = tipo; RLT.busy = false; RLT.ult = null; RLT.dest = null;
   const r = tipo === 'performance' ? 1 : 2;
   $('#rltT').innerHTML = `${esc(nome.split(' ')[0])} · ${esc(TIPOS[tipo].nome)}<small>Roleta ${r} · ${r === 1 ? 'venda de Performance' : 'venda de Imersão ou Hub'}</small>`;
