@@ -569,7 +569,7 @@ function renderTV(initial) {
     el.innerHTML = `
       <div class="tag"><span>${TIMES[k].nome} ${TIMES[k].emoji}</span><span class="tr">${empate ? (t.pts ? '<span class="crown">EMPATE</span>' : '') : lead ? '<span class="crown">👑 LIDERANDO</span>' : ''}<span>🏆 ${t.tro}</span></span></div>
       <div class="head2"><div class="leader"><div class="photo">${foto ? `<img src="${foto}" alt="">` : `<div>${esc(ini)}</div>`}</div>
-        <div><small>Líder do time</small><b>${lider ? esc(lider.nome_completo ? lider.nome_completo.replace(/"([^"]*)"/g, '“$1”') : lider.nome) : ''}</b></div></div>
+        <div><b>${lider ? esc(lider.nome_completo ? lider.nome_completo.replace(/"([^"]*)"/g, '“$1”') : lider.nome) : ''}</b></div></div>
       <div class="score"><span class="num" data-v="${old ?? 0}">${old ?? 0}</span><span class="medal">🎖️</span></div></div>
       <div class="prog"><div class="pl"><span>Pontos na semana · <b>${t.pts} pts</b></span><span>próxima medalha em <b>${medP - t.resto} pts</b></span></div><div class="track"><i style="width:${Math.round(t.resto / medP * 100)}%"></i></div></div>
       <div class="roster">${rows}</div>`;
