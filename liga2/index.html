@@ -192,6 +192,7 @@ label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1e
 .mem{flex:1 1 0;max-height:5.2rem;min-height:2.8rem;gap:1rem}
 .mem .av{max-height:4.2rem;min-height:2.4rem}
 .mem .nm{display:flex;align-items:baseline;gap:.7rem;font-size:1.95rem;font-weight:500;color:rgba(243,239,233,.82);overflow:hidden}
+.mem .nm .sob{font-size:2.15rem;font-weight:500;color:var(--text,#e8e8e8);opacity:.85;letter-spacing:.01em;white-space:nowrap}
 .mem .nm .ap{font-size:2.15rem;font-weight:700;color:var(--c);letter-spacing:.01em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .mem .nm .ld{align-self:center}
 .mem .pt{font-size:2.4rem}
@@ -880,7 +881,7 @@ function renderTV(initial) {
     const rows = mems.map(m => {
       const f = S.fotos[m.id], pts = M[m.id].sem, i2 = m.nome.replace('Dra. ', '').split(' ').map(x => x[0]).slice(0, 2).join('');
       return `<div class="mem ${pts > 0 && pts === topPts ? 'top1' : ''}"><div class="av">${f ? `<img src="${f}" alt="">` : `<div>${esc(i2)}</div>`}</div>
-        <div class="nm">${/^Dra\. /.test(m.nome) ? `<span class="ap" style="margin:0 .5rem 0 0">Dra.</span><span>${esc(m.nome.replace(/^Dra\. /, ''))}</span>` : `<span>${esc(m.nome)}</span>`}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}</div>
+        <div class="nm">${/^Dra\. /.test(m.nome) ? `<span class="ap" style="margin:0 .5rem 0 0">Dra.</span><span>${esc(m.nome.replace(/^Dra\. /, ''))}</span>` : `<span>${esc(m.nome)}</span>`}${m.apelido ? `<span class="ap">“${esc(m.apelido)}”</span>` : ''}${sobrenome(m) ? `<span class="sob">${esc(sobrenome(m))}</span>` : ''}</div>
         <div class="pt">${pts}<i>pts</i></div></div>`;
     }).join('');
     const keep = el.querySelector('.num'), old = keep ? keep.dataset.v : null;
@@ -1080,6 +1081,17 @@ function renderAdm(soft) {
 }
 
 /* ---- regras de pontuação (espelham a função do banco) ---- */
+// sobrenome vem do nome completo (o que está depois do apelido entre aspas, ou depois do primeiro nome)
+function sobrenome(m) {
+  const nc = (m.nome_completo || '').replace(/[“”]/g, '"').trim();
+  if (!nc) return '';
+  let s;
+  const q = nc.lastIndexOf('"');
+  if (q >= 0) s = nc.slice(q + 1).trim();
+  else s = nc.toLowerCase().startsWith(m.nome.toLowerCase()) ? nc.slice(m.nome.length).trim() : '';
+  if (!s || (m.apelido || "").toLowerCase().split(/\s+/).includes(s.toLowerCase())) return '';
+  return s;
+}
 const isHI = t => t === 'hub' || t === 'imersao' || t === 'hub_imersao';
 function ptsRegra(tipo, valor) {
   const r = S.cfg.regras;
