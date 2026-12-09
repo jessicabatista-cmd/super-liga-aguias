@@ -210,6 +210,9 @@ body{background:#0b0b0b}
 .sq .sqbar{height:.4rem;background:var(--line-s)}
 .sq .sqbar i{background:var(--yellow)}
 .rows{gap:0}
+.rows.two{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:1.2rem;align-content:stretch}
+.rows.two .rw{flex:none}
+.rows.two .rw .nm{font-size:1.7rem}
 .rw{background:transparent;border-bottom:1px solid var(--line-s);padding:.3rem .2rem .3rem 0}
 .rw:last-child{border-bottom:none}
 .rw .av{background:transparent;border:1px solid rgba(255,255,255,.35);padding:0;clip-path:none}
@@ -824,7 +827,10 @@ function renderTV(initial) {
     <div class="chips">${Object.entries({hub: 'Hubs', imersao: 'Imersões', performance: 'Performances'}).map(([k, n]) => `<div class="chip"><small>${n}</small><b>${T[k]}</b></div>`).join('')}</div>`);
 
   // colunas dos squads
-  setHtml('#squads', SQ_ORDER.map(k => {
+  // squads sem ninguém ativo (ex.: Ninho de Águias) não ocupam espaço no telão; as colunas se redistribuem
+  const SQ_TV = SQ_ORDER.filter(k => Q[k].vend.length > 0);
+  $('#squads').style.gridTemplateColumns = SQ_TV.map(k => Q[k].vend.length > 6 ? '1.7fr' : (k === 'L' ? '.9fr' : '1fr')).join(' ');
+  setHtml('#squads', SQ_TV.map(k => {
     const q = Q[k], sq = SQ[k], metaSq = (S.cfg.metas && S.cfg.metas[k]) || META_PADRAO[k];
     const pq = q.meta ? Math.min(100, Math.round(q.vendas / q.meta * 100)) : 0;
     const EST = calcEstrelas();
@@ -840,7 +846,7 @@ function renderTV(initial) {
     }).join('') || '<div style="opacity:.5;padding:1rem">Ninguém neste squad.</div>';
     return `<article class="sq" id="sq-${k}" style="--c:${sq.cor}">
       <div class="hd"><div><h2>${sq.nome}${k === 'H' ? ' <span class="elite">★ Elite</span>' : ''}</h2><small>Meta ${metaSq} · ${q.bateram} de ${q.vend.length} bateram</small></div><div class="tot">${q.vendas}<i>/${q.meta}</i></div></div>
-      <div class="sqbar"><i style="width:${pq}%"></i></div><div class="rows">${rows}</div></article>`;
+      <div class="sqbar"><i style="width:${pq}%"></i></div><div class="rows${q.vend.length > 6 ? ' two' : ''}">${rows}</div></article>`;
   }).join(''));
 
   // cabeçalho com as datas da semana
