@@ -1063,6 +1063,14 @@ async function enterAdm() {
 }
 async function refresh() { await loadAll(true); renderAdm(); }
 
+// a Super Liga é pontual: quando o último período acaba, o ADM pergunta se continua ou encerra
+function ligaAviso() {
+  const l = S.cfg; if (!l || !l.semanas || !l.semanas.length || (l.regras && l.regras.encerrada)) return '';
+  const fim = +new Date(l.semanas[l.semanas.length - 1].fim); if (Date.now() <= fim) return '';
+  return `<div class="card" style="border:2px solid var(--yellow);background:rgba(255,200,0,.08);margin-bottom:.8rem"><h2 style="color:var(--yellow)">⚡ A Super Liga chegou ao fim (${dm(l.semanas[l.semanas.length - 1].fim)})</h2>
+    <p class="help" style="margin:.2rem 0 .7rem">Quer continuar com a Super Liga ou encerrar? Encerrando, as vendas lançadas no Metas deixam de pontuar nela. Continuando, entra mais uma semana (editável na aba Semanas).</p>
+    <button class="btn" data-ligadec="continuar">Continuar mais 1 semana</button> <button class="btn sec" data-ligadec="encerrar" style="margin-left:.5rem">Encerrar a Super Liga</button></div>`;
+}
 function renderAdm(soft) {
   const root = $('#admroot'), sy = window.scrollY, C = calc();
   const tabs = [['pontos', '⭐ Lançar pontos'], ['hist', '📋 Histórico'], ['semanas', '🏆 Semanas'], ['equipe', '👥 Equipes'], ['cfg', '⚙️ Regras']];
@@ -1072,8 +1080,14 @@ function renderAdm(soft) {
       <span class="sync">👤 ${esc(A.me ? A.me.nome : '')}</span><a href="./" target="_blank">abrir telão ↗</a><a href="../tv/" target="_blank">TV alternada ↗</a><a href="../metas/?admin=1">painel de metas ↗</a><a href="#" id="lo">sair</a></div>
     <p class="help" style="margin-bottom:.6rem">${esc(wk.w.nome)} (${dm(wk.w.inicio)} a ${dm(wk.w.fim)}) · ${C.medP} pontos = 1 medalha · troféus: 👵🏻 ${C.tro.senhora} × ${C.tro.boquinha} 🫦</p>
     <div class="sc">${TKEYS.map(k => `<div class="scb" style="--c:${TIMES[k].cor}"><small>${TIMES[k].nome} ${TIMES[k].emoji}</small><b>${C.T[k].med} 🎖️ <span style="font-size:1.1rem;opacity:.65">${C.T[k].pts} pts · 🏆 ${C.T[k].tro}</span></b><small>faltam ${C.medP - C.T[k].resto} pts para a próxima medalha</small></div>`).join('')}</div>
+    ${ligaAviso()}
     <div class="tabs">${tabs.map(([k, l]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div id="pane"></div>`;
+  root.querySelectorAll('[data-ligadec]').forEach(b => b.onclick = async () => {
+    const ac = b.dataset.ligadec;
+    if (ac === 'encerrar' && !confirm('Encerrar a Super Liga? As próximas vendas deixam de pontuar nela.')) return;
+    try { await rpc('liga2_decidir', {p_pin: A.pin, p_acao: ac}); toast(ac === 'encerrar' ? '🏁 Super Liga encerrada' : '✅ Super Liga continua: +1 semana'); await refresh(); } catch (e) { toast(e.message, true); }
+  });
   $('#lo').onclick = async e => { e.preventDefault(); await SBC.auth.signOut(); try { sessionStorage.removeItem('liga2_admin'); } catch (x) {} location.href = 'index.html?admin=1'; };
   root.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { A.tab = b.dataset.t; renderAdm(); });
   ({pontos: paneP, hist: paneH, semanas: paneS, equipe: paneE, cfg: paneR})[A.tab](C);
@@ -1153,6 +1167,7 @@ function paneP(C) {
         <div><label>Data e hora * <a href="#" id="agora" style="text-transform:none;letter-spacing:0;color:var(--yellow);margin-left:.4rem">agora</a></label><input id="dt" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="dd/mm/aaaa hh:mm" value="${esc(A.data)}"></div>
         <div><label>Observação</label><input id="ob" value="${esc(A.obs)}" placeholder="opcional"></div>
       </div>
+      ${A.tipo && A.tipo !== 'ajuste' ? `<label style="display:flex;align-items:center;gap:.5rem;margin:.6rem 0;text-transform:none;letter-spacing:0;font-size:1.05rem;cursor:pointer"><input type="checkbox" id="synm" ${A.syncMetas === false ? '' : 'checked'} style="width:auto"> Lançar também no painel de Metas (desmarque para registrar só na Super Liga)</label>` : ''}
       <div class="prev" id="prev">${previewP(C)}</div>
       <button class="btn" id="reg" style="font-size:1.3rem;padding:.9rem 2rem" disabled>Registrar pontos</button>
       <div class="help" id="falta" style="margin-top:.5rem;color:var(--yellow)"></div></div>
@@ -1165,13 +1180,14 @@ function paneP(C) {
   $('#ob').oninput = e => { A.obs = e.target.value; };
   $('#dt').oninput = e => { A.data = maskDataHora(e.target.value); e.target.value = A.data; refreshReg(); };
   $('#agora').onclick = e => { e.preventDefault(); A.data = agoraBR(); $('#dt').value = A.data; refreshReg(); };
+  const synm = $('#synm'); if (synm) synm.onchange = () => { A.syncMetas = synm.checked; };
   refreshReg();
   $('#reg').onclick = async () => {
     const f = faltaP(); if (f.length) { toast('Preencha: ' + f.join(', ') + '.', true); return; }
     $('#reg').disabled = true;
     try {
       const manual = A.pontos !== '' && !isNaN(parseInt(A.pontos)) ? parseInt(A.pontos) : null;
-      await rpc('liga2_add_pontos', {p_pin: A.pin, p_membro: A.sel, p_tipo: A.tipo, p_valor: isHI(A.tipo) ? parseMoney(A.valor) : (parseMoney(A.valor) || null), p_pontos: manual, p_data: parseDataHora(A.data), p_obs: A.obs.trim() || null});
+      await rpc('liga2_add_pontos', {p_pin: A.pin, p_membro: A.sel, p_tipo: A.tipo, p_valor: isHI(A.tipo) ? parseMoney(A.valor) : (parseMoney(A.valor) || null), p_pontos: manual, p_data: parseDataHora(A.data), p_obs: A.obs.trim() || null, p_sync: A.syncMetas !== false});
       toast('✅ ' + C.byId[A.sel].nome + ': ' + ptsFinal() + ' pts registrados!');
       A.tipo = null; A.valor = ''; A.pontos = ''; A.data = ''; A.obs = '';
       await refresh();
@@ -1287,7 +1303,7 @@ function paneR(C) {
   $('#svc').onclick = async () => {
     try {
       const fxs = [...document.querySelectorAll('.fx')].map((row, i, all) => ({min: i === all.length - 1 ? 0 : +row.querySelector('.fm').value, pts: +row.querySelector('.fp').value}));
-      const regras = {perf_anual: +$('#pa').value, perf_semestral: +$('#ps').value, faixas: fxs};
+      const regras = {perf_anual: +$('#pa').value, perf_semestral: +$('#ps').value, faixas: fxs, encerrada: !!S.cfg.regras.encerrada};
       const semanas = [...document.querySelectorAll('.wkr')].map(row => ({nome: row.querySelector('.wn').value, inicio: fromLocalInput(row.querySelector('.wi').value), fim: fromLocalInput(row.querySelector('.wf').value), trofeus: +row.querySelector('.wt').value || 1, vencedor: row.dataset.venc || null}));
       await rpc('liga2_set_config', {p_pin: A.pin, p_semanas: semanas, p_pontos: +$('#pm').value, p_regras: regras});
       toast('Regras salvas'); await refresh();

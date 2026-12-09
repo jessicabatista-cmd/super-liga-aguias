@@ -554,6 +554,7 @@ async function loadAll(full) {
     S.estr = {inicio: ec ? (ec[0] ? ec[0].inicio : null) : S.estr.inicio, ajustes: ea};
     if (vg && vg[0]) S.vagas = vg[0];
   } catch (e) {}
+  try { const lg = await api('liga2_config_publica?select=semanas,regras'); S.liga = lg[0] || null; } catch (e) {}
   S.ok = true;
   try { localStorage.setItem('metas_cache', JSON.stringify({cfg: S.cfg, vend: S.vend, vendas: S.vendas.slice(0, 600)})); } catch (e) {}
 }
@@ -1200,11 +1201,30 @@ function previewVenda(C) {
   const nw = ss.sem + q;
   return `<b>${esc(v.nome)}</b> (${SQ[v.cargo].nome}) · ${q}× ${TIPOS[A.tipo].nome}. Semana: ${ss.sem}/${v.meta} → <b>${nw}/${v.meta}</b>${ss.sem < v.meta && nw >= v.meta ? ' <b style="color:var(--yellow)">· META BATIDA! 🎯</b>' : ''}${val ? `<br>💰 <b>${fmtMoney(val)}</b>` : ''}${A.tipo === 'imersao' && vagasInfo() ? `<br>🎟️ Vagas da imersão: ${vagasInfo().oc} → <b>${vagasInfo().oc + q}</b>/${vagasInfo().total}` : ''}`;
 }
+// Super Liga: situação (é pontual — avisa quando o período acaba para decidir se continua)
+function ligaSit() {
+  const l = S.liga; if (!l || !l.semanas || !l.semanas.length) return null;
+  const fim = +new Date(l.semanas[l.semanas.length - 1].fim), enc = !!(l.regras && l.regras.encerrada);
+  return {fim, enc, ativa: !enc && Date.now() <= fim, acabou: !enc && Date.now() > fim};
+}
+function ligaAviso() {
+  const s = ligaSit(); if (!s || !s.acabou) return '';
+  return `<div class="card" style="border:2px solid var(--yellow);background:rgba(255,200,0,.08)"><h2 style="color:var(--yellow)">⚡ A Super Liga chegou ao fim (${fmtBR(s.fim, {day: '2-digit', month: '2-digit'})})</h2>
+    <p class="help" style="margin:.2rem 0 .7rem">Quer continuar com a Super Liga ou encerrar? Encerrando, as vendas deixam de pontuar nela (o painel de Metas segue normal). Continuando, entra mais uma semana (editável no ADM da Liga).</p>
+    <button class="btn" data-ligadec="continuar">Continuar mais 1 semana</button> <button class="btn sec" data-ligadec="encerrar" style="margin-left:.5rem">Encerrar a Super Liga</button></div>`;
+}
+function bindLigaAviso() {
+  $('#pane').querySelectorAll('[data-ligadec]').forEach(b => b.onclick = async () => {
+    const ac = b.dataset.ligadec;
+    if (ac === 'encerrar' && !confirm('Encerrar a Super Liga? As próximas vendas deixam de pontuar nela.')) return;
+    try { await rpc('liga2_decidir', {p_pin: A.pin, p_acao: ac}); toast(ac === 'encerrar' ? '🏁 Super Liga encerrada' : '✅ Super Liga continua: +1 semana'); await refresh(); } catch (e) { toast(e.message, true); }
+  });
+}
 function paneVenda(C) {
   A.est = calcEstrelas();
   const col = k => `<div class="card" data-sqdrop="${k}"><h2 style="color:${SQ[k].cor}">${SQ[k].nome}</h2><div class="sellers">${S.vend.filter(v => v.cargo === k && v.ativo).map(v => sellerBtn(v, C)).join('') || '<span class="help">Ninguém neste squad.</span>'}</div>
     <div style="display:flex;gap:.4rem;margin-top:.7rem"><input data-nn="${k}" placeholder="＋ Novo vendedor em ${SQ[k].nome}" style="flex:1;min-width:0"><button class="btn sm" data-na="${k}">Adicionar</button></div></div>`;
-  $('#pane').innerHTML = `
+  $('#pane').innerHTML = ligaAviso() + `
     <h2 style="font-family:var(--head);text-transform:uppercase;font-size:1.3rem;margin-bottom:.6rem">1 · Quem vendeu? <button class="btn sm sec" id="newv" style="margin-left:.8rem">＋ Adicionar vendedor / squad</button></h2>
     <p class="help" style="margin:-.2rem 0 .6rem">Dica: arraste o nome de um squad para outro para mudar o vendedor de squad (a meta passa a ser a do novo squad).</p>
     <div class="row r2">${col('L')}${col('H')}${col('V')}${col('SV')}</div>
@@ -1214,6 +1234,7 @@ function paneVenda(C) {
       <div class="row r3" style="margin-top:.6rem"><div><label>Quantidade</label><input id="qtd" type="number" min="1" value="${A.qtd}"></div>
       <div><label>Valor total da venda (R$) (opcional)</label><input id="vl" inputmode="decimal" placeholder="ex: 12000 ou 12.000,50" value="${esc(A.valor || '')}"></div>
       <div><label>Data e hora * <a href="#" id="agora" style="text-transform:none;letter-spacing:0;color:var(--yellow);margin-left:.6rem">preencher com agora</a></label><input id="dt" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="dd/mm/aaaa hh:mm" value="${esc(A.data || '')}"></div></div>
+      ${ligaSit() && ligaSit().ativa ? `<label style="display:flex;align-items:center;gap:.5rem;margin:.6rem 0;text-transform:none;letter-spacing:0;font-size:1.05rem;cursor:pointer"><input type="checkbox" id="synl" ${A.syncLiga === false ? '' : 'checked'} style="width:auto"> Lançar também na Super Liga (desmarque para registrar só no Metas)</label>` : ''}
       <div class="prev" id="prev">${previewVenda(C)}</div>
       <button class="btn" id="reg" style="font-size:1.3rem;padding:.9rem 2rem" disabled>Registrar venda</button>
       <div class="help" id="falta" style="margin-top:.5rem;color:var(--yellow)"></div>
@@ -1267,6 +1288,8 @@ function paneVenda(C) {
   $('#dt').oninput = e => { A.data = maskDataHora(e.target.value); e.target.value = A.data; refreshReg(); };
   $('#vl').oninput = e => { A.valor = e.target.value; $('#prev').innerHTML = previewVenda(C); refreshReg(); };
   $('#agora').onclick = e => { e.preventDefault(); A.data = agoraBR(); $('#dt').value = A.data; refreshReg(); };
+  const synl = $('#synl'); if (synl) synl.onchange = () => { A.syncLiga = synl.checked; };
+  bindLigaAviso();
   refreshReg();
   $('#reg').onclick = async () => {
     const q = Math.max(1, parseInt(A.qtd) || 1);
@@ -1275,7 +1298,7 @@ function paneVenda(C) {
     const dataIso = parseDataHora(A.data);
     $('#reg').disabled = true;
     try {
-      const vendaId = await rpc('metas_add_venda', {p_pin: A.pin, p_vendedor: A.sel, p_tipo: A.tipo, p_qtd: q, p_data: dataIso, p_obs: null, p_valor: (A.valor || '').trim() ? parseMoney(A.valor) : null});
+      const vendaId = await rpc('metas_add_venda', {p_pin: A.pin, p_vendedor: A.sel, p_tipo: A.tipo, p_qtd: q, p_data: dataIso, p_obs: null, p_valor: (A.valor || '').trim() ? parseMoney(A.valor) : null, p_sync: A.syncLiga !== false});
       const v = C.byId[A.sel], tipoVendido = A.tipo;
       toast('✅ ' + v.nome.split(' ')[0] + ': ' + q + '× ' + TIPOS[A.tipo].nome + ' registrada!');
       A.tipo = null; A.qtd = 1; A.data = ''; A.valor = '';
