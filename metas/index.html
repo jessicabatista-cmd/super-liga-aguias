@@ -561,12 +561,9 @@ async function loadAll(full) {
 
 /* ================= CÁLCULO ================= */
 // semana comercial que contém o instante "now": semanas de 7 dias a partir da âncora (uma quarta 00:00)
-// PRORROGAÇÃO TEMPORÁRIA: a semana 02/12–08/12 segue aberta até o fim de 09/12 para lançar vendas atrasadas (remover depois)
-const HOLD_START = +new Date('2026-12-09T00:00:00-03:00'), HOLD_END = +new Date('2026-12-10T00:00:00-03:00');
 function weekRange(now) {
   const a = +new Date(S.cfg.semana_ancora);
   const t = now ?? Date.now();
-  if (now === undefined && t >= HOLD_START && t < HOLD_END) { const n = Math.floor((HOLD_START - 1000 - a) / WEEK); return {n, start: a + n * WEEK, end: HOLD_END - 1000}; }
   const n = Math.floor((t - a) / WEEK);
   return {n, start: a + n * WEEK, end: a + (n + 1) * WEEK - 1000};
 }
