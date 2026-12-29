@@ -108,6 +108,11 @@ img.emoji{height:1em;width:1em;margin:0 .06em;vertical-align:-.12em;display:inli
 #evt .s{font-family:var(--head);font-size:3.6rem;text-transform:uppercase;margin-top:.6rem;letter-spacing:.04em}
 #evt .m{font-size:7rem;display:block;margin-bottom:-.6rem;animation:float 1.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-.5rem) rotate(6deg)}}
+#evt .evph{width:22rem;height:22rem;margin:0 auto .6rem;border-radius:50%;padding:.6rem;background:var(--evc,var(--yellow));box-shadow:0 0 5rem var(--evc,var(--yellow))}
+#evt .evph img,#evt .evph span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#17130d;font-family:var(--head);font-weight:700;font-size:7rem;text-transform:uppercase}
+#evt.on .evph{animation:evfoto .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes evfoto{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+#evt .evph+.m{margin-top:-4.6rem;position:relative}
 #evt .s .lbl{display:block;font-size:2rem;letter-spacing:.3em;color:var(--yellow);margin-bottom:.4rem}
 #evt .s .val{color:var(--yellow);font-weight:700;font-size:5.2rem;margin-left:1.2rem;text-shadow:0 0 2rem rgba(255,200,0,.6)}
 .flash{position:fixed;inset:0;background:var(--evc,var(--yellow));opacity:0;z-index:55;pointer-events:none}
@@ -400,7 +405,7 @@ input,select,textarea{background:#141414;border:1px solid rgba(255,255,255,.28)}
     <div class="panel"><div class="slide" id="sl0"></div></div>
   </footer>
   <div class="flash" id="flash"></div>
-  <div id="evt"><span class="m" id="evm"></span><div class="k" id="evk"></div><div class="s" id="evs"></div></div>
+  <div id="evt"><div id="evph" class="evph"></div><span class="m" id="evm"></span><div class="k" id="evk"></div><div class="s" id="evs"></div></div>
 </div>
 
 <!-- ======= ROLETA (abre após confirmar uma venda) ======= -->
@@ -807,15 +812,15 @@ function renderTV(initial) {
     ((S.estr && S.estr.ajustes) || []).slice().reverse().forEach(a => {
       if (TV.seenAj.has(a.id)) return; TV.seenAj.add(a.id);
       const v = byId[a.vendedor_id]; if (!v || !v.ativo || a.delta <= 0) return;
-      ev.push({kind: 'meta', cargo: v.cargo, who: nomeCurto(v), txt: 'ganhou ' + textoBonus(a.delta) + ' de bônus', est: EST[v.id] ? EST[v.id].total : 0});
+      ev.push({kind: 'meta', id: v.id, cargo: v.cargo, who: nomeCurto(v), txt: 'ganhou ' + textoBonus(a.delta) + ' de bônus', est: EST[v.id] ? EST[v.id].total : 0});
     });
     S.vendas.slice().reverse().forEach(s => {
       if (TV.seenV.has(s.id)) return; TV.seenV.add(s.id);
       const v = byId[s.vendedor_id];
       if (s.cancelada || !v) return;
-      ev.push({kind: 'sale', cargo: v.cargo, who: nomeCurto(v), txt: (s.qtd > 1 ? s.qtd + '× ' : '') + TIPOS[s.tipo].nome, valor: s.valor ? +s.valor : 0});
+      ev.push({kind: 'sale', id: v.id, cargo: v.cargo, who: nomeCurto(v), txt: (s.qtd > 1 ? s.qtd + '× ' : '') + TIPOS[s.tipo].nome, valor: s.valor ? +s.valor : 0});
     });
-    hitNow.forEach(id => { if (!TV.prevHit.has(id)) { const v = byId[id]; ev.push({kind: 'meta', cargo: v.cargo, who: nomeCurto(v), txt: 'bateu a meta da semana', est: EST[id] ? EST[id].total : 0}); } });
+    hitNow.forEach(id => { if (!TV.prevHit.has(id)) { const v = byId[id]; ev.push({kind: 'meta', id: v.id, cargo: v.cargo, who: nomeCurto(v), txt: 'bateu a meta da semana', est: EST[id] ? EST[id].total : 0}); } });
   }
   TV.prevHit = hitNow;
 
@@ -890,6 +895,8 @@ function runQueue() {
   $('#flash').style.setProperty('--evc', col);
   const isMeta = e.kind === 'meta';
   const cardMs = isMeta ? 6600 : (TV.queue.length ? 3200 : 5200);
+  const foto = S.fotos[e.id];
+  $('#evph').innerHTML = foto ? `<img src="${foto}" alt="">` : `<span>${esc(e.who.slice(0, 2))}</span>`;
   $('#evm').textContent = isMeta ? '⭐' : '💰';
   $('#evk').textContent = e.who;
   $('#evs').innerHTML = isMeta
