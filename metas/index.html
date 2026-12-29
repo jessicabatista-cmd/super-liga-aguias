@@ -490,7 +490,7 @@ const SQ_ORDER = ['L', 'H', 'V', 'SV'];
 const TIPOS = {hub: {nome: 'Hub'}, imersao: {nome: 'Imersão'}, performance: {nome: 'Performance'}};
 // Hub e Imersão: todos os squads. Performance: só Supervisores (L) e Harpias (H).
 const TIPOS_SQ = {L: ['hub', 'imersao', 'performance'], H: ['hub', 'imersao', 'performance'], V: ['hub', 'imersao'], SV: ['hub', 'imersao']};
-const podeVender = (cargo, tipo) => (TIPOS_SQ[cargo] || ['hub', 'imersao']).includes(tipo);
+const podeVender = (v, tipo) => (tipo === 'performance' && !!v.pode_performance) || (TIPOS_SQ[v.cargo] || ['hub', 'imersao']).includes(tipo);
 const PLURAL = {hub: ['Hub', 'Hubs'], imersao: ['Imersão', 'Imersões'], performance: ['Performance', 'Performances']};
 const prodTxt = ss => {
   const ts = ['hub', 'imersao', 'performance'].filter(t => ss[t] > 0);
@@ -541,7 +541,7 @@ const S = {cfg: null, vend: [], vendas: [], fotos: {}, ok: false, estr: {inicio:
 try { const c = JSON.parse(localStorage.getItem('metas_cache') || 'null'); if (c) Object.assign(S, c, {ok: false}); } catch (e) {}
 
 async function loadAll(full) {
-  const light = 'id,nome,apelido,cargo,meta,ativo,ordem';
+  const light = 'id,nome,apelido,cargo,meta,ativo,ordem,pode_performance';
   const [cfg, vend, vendas, fotos] = await Promise.all([
     api('metas_config_publica?select=*'),
     api('metas_vendedores?select=' + light + '&order=ordem,nome'),
@@ -1232,7 +1232,7 @@ function paneVenda(C) {
     <p class="help" style="margin:-.2rem 0 .6rem">Dica: arraste o nome de um squad para outro para mudar o vendedor de squad (a meta passa a ser a do novo squad).</p>
     <div class="row r2">${col('L')}${col('H')}${col('V')}${col('SV')}</div>
     <div class="card"><h2>2 · O que vendeu?</h2>
-      <div class="tipos">${Object.entries(TIPOS).map(([k, t]) => { const ok = !A.sel || podeVender(C.byId[A.sel].cargo, k); return `<button class="tp ${A.tipo === k ? 'on' : ''}" data-tp="${k}" ${ok ? '' : 'disabled title="Disponível só para Supervisores e Harpias"'} style="${ok ? '' : 'opacity:.3;cursor:not-allowed'}">${t.nome}</button>`; }).join('')}</div>
+      <div class="tipos">${Object.entries(TIPOS).map(([k, t]) => { const ok = !A.sel || podeVender(C.byId[A.sel], k); return `<button class="tp ${A.tipo === k ? 'on' : ''}" data-tp="${k}" ${ok ? '' : 'disabled title="Disponível só para Supervisores e Harpias"'} style="${ok ? '' : 'opacity:.3;cursor:not-allowed'}">${t.nome}</button>`; }).join('')}</div>
       <p class="help" style="margin-top:.4rem">Hub e Imersão: todos os squads. Performance: só Supervisores e Harpias.</p>
       ${A.tipo === 'performance' ? `<div style="margin-top:.5rem"><label>Tipo da Performance (vale pontos na Super Liga)</label><div style="display:flex;gap:.5rem;margin-top:.3rem"><button type="button" class="btn sm ${A.perf === 'semestral' ? 'sec' : ''}" data-perf="anual">Anual · 8 pts</button><button type="button" class="btn sm ${A.perf === 'semestral' ? '' : 'sec'}" data-perf="semestral">Semestral · 5 pts</button></div></div>` : ''}
       <div class="row r3" style="margin-top:.6rem"><div><label>Quantidade</label><input id="qtd" type="number" min="1" value="${A.qtd}"></div>
@@ -1258,7 +1258,7 @@ function paneVenda(C) {
   };
   paneEstrelas(C, $('#estrelasBox'));
   $('#newv').onclick = () => { A.tab = 'equipe'; renderAdm(); window.scrollTo(0, 0); };
-  $('#pane').querySelectorAll('.sb').forEach(b => b.onclick = () => { A.sel = b.dataset.v; if (A.tipo && !podeVender(C.byId[A.sel].cargo, A.tipo)) A.tipo = null; renderAdm(); });
+  $('#pane').querySelectorAll('.sb').forEach(b => b.onclick = () => { A.sel = b.dataset.v; if (A.tipo && !podeVender(C.byId[A.sel], A.tipo)) A.tipo = null; renderAdm(); });
   // criar vendedor direto no card do squad
   const addNovo = async k => {
     const inp = $('#pane').querySelector('[data-nn=' + k + ']'), nome = inp.value.trim();
@@ -1318,7 +1318,7 @@ function faltaVenda() {
   const f = [];
   if (!A.sel) f.push('vendedor');
   if (!A.tipo) f.push('produto');
-  else if (A.sel) { const v = S.vend.find(x => x.id === A.sel); if (v && !podeVender(v.cargo, A.tipo)) f.push('produto permitido para este squad (Performance é só de Supervisores e Harpias)'); }
+  else if (A.sel) { const v = S.vend.find(x => x.id === A.sel); if (v && !podeVender(v, A.tipo)) f.push('produto permitido para este squad (Performance é só de Supervisores e Harpias)'); }
   if ((A.valor || '').trim()) { const v = parseMoney(A.valor); if (v == null || v <= 0) f.push('valor válido (ou deixe em branco)'); }
   if (!/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(A.data || '') || !parseDataHora(A.data)) f.push('data e hora (dd/mm/aaaa hh:mm)');
   return f;
