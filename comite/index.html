@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Comitê de Receita · Pronix</title>
+<link rel="icon" href="/metas/assets/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#17130D;--apoio:#6E6862;--fio:#DFDBD4;--suave:#F6F4F1;--am:#FFC600;--erro:#E0533D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--tinta);font:15px/1.45 Archivo,system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.topo{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+.topo img{height:24px}
+.topo .quem{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px}
+h1,h2{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.1}
+h1{font-size:40px;margin:14px 0 10px}
+.regua{border-top:1px solid var(--fio);position:relative}
+.regua::before{content:"";position:absolute;left:0;top:-2px;width:58px;height:3px;background:var(--am)}
+p.sub{color:var(--apoio);margin-top:12px;max-width:70ch}
+h2{font-size:21px;margin:38px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--fio)}
+h2 small{font:400 13px Archivo,sans-serif;text-transform:none;color:var(--apoio);margin-left:8px}
+.nota{color:var(--apoio);font-size:13px;margin:6px 0 10px}
+.semana{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--fio);border-radius:0}
+button{cursor:pointer;padding:8px 14px;font-weight:600}
+button.p{background:var(--am);border-color:var(--am)}
+input,select{padding:7px 9px}
+.tab{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);text-align:left;padding:6px 8px;border-bottom:1px solid var(--fio);white-space:nowrap}
+td{border-bottom:1px solid var(--fio);vertical-align:top;padding:2px}
+td textarea,td input,td select{width:100%;border:1px solid transparent;padding:7px 6px;background:transparent}
+td textarea{resize:none;overflow:hidden;min-height:36px;display:block;line-height:1.35}
+td textarea:hover,td input:hover,td select:hover{border-color:var(--fio)}
+:focus-visible{outline:2px solid var(--am);outline-offset:-2px}
+td.x{width:34px}
+td.x button{border:0;color:var(--apoio);padding:7px 9px}
+.mais{margin-top:8px}
+.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.cx{border:1px solid var(--fio);padding:12px 14px}
+.cx label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio)}
+.cx input{width:100%;border:0;border-bottom:1px solid var(--fio);padding:4px 0;font:700 24px Oswald,sans-serif}
+.cx output{display:block;font:700 24px Oswald,sans-serif;padding:5px 0}
+.cx.neg output{color:var(--erro)}
+.agenda{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.agenda div{background:var(--suave);padding:10px 12px;font-weight:600;font-size:14px}
+.agenda span{display:block;font-weight:400;color:var(--apoio);font-size:13px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+li{margin:6px 0 0 18px}
+.aviso{position:fixed;right:16px;bottom:16px;background:var(--tinta);color:#fff;padding:9px 14px;font-size:13px;max-width:360px}
+.entrar{max-width:420px;margin:14vh auto;border:1px solid var(--fio);padding:28px;text-align:center}
+.entrar img{height:44px}.entrar button{width:100%;margin-top:18px;padding:12px}
+[hidden]{display:none!important}
+@media(max-width:700px){.agenda{grid-template-columns:repeat(2,1fr)}h1{font-size:30px}table{min-width:680px}}
+</style>
+</head>
+<body>
+<div class="entrar" id="entrar" hidden>
+  <img src="/metas/assets/pronix-mark.svg" alt="Pronix">
+  <h1>Comitê de Receita</h1>
+  <p class="sub" id="msg" style="margin-inline:auto">Entre com seu e-mail Google da Pronix ou do VDV Group.</p>
+  <button class="p" id="go">Entrar com Google</button>
+</div>
+<main id="app" hidden>
+  <div class="topo"><img src="/metas/assets/pronix-mark.svg" alt="Pronix">Time comercial<span class="quem"><span id="eu"></span> · <a href="#" id="sair" style="color:inherit">sair</a></span></div>
+  <h1>Comitê de Receita</h1>
+  <div class="regua"></div>
+  <p class="sub">Toda quarta, das 14h às 15h30. O que você digita é salvo sozinho e aparece para os outros em poucos segundos.</p>
+  <div class="semana"><label for="sem">Reunião de</label><select id="sem"></select></div>
+  <div class="agenda">
+    <div>1. To-dos<span>10 min</span></div><div>2. Pautas<span>15 min</span></div><div>3. Métricas<span>55 min</span></div><div>4. Próximos to-dos<span>10 min</span></div>
+  </div>
+
+  <h2>To-dos <small>os abertos continuam aparecendo até serem marcados como feitos</small></h2>
+  <div id="todos"></div>
+
+  <h2>Pautas <small>enviar antes da reunião; cada uma sai decidida ou vira to-do</small></h2>
+  <div id="pautas"></div>
+
+  <h2>Previsão do mês</h2>
+  <p class="nota">Deveria estar = meta × dias úteis passados ÷ dias úteis do mês. Previsão = realizado + negociações e ações já programadas.</p>
+  <div class="prev" id="prev"></div>
+
+  <h2>Frentes e donos</h2>
+  <div id="frentes"></div>
+
+  <h2>Números por frente</h2>
+  <p class="nota">O percentual e o desvio comparam o realizado com onde deveria estar. Separe a causa: volume, conversão ou mix.</p>
+  <div id="numeros"></div>
+
+  <h2>Plano da semana <small>cada ação diz qual número deve mudar</small></h2>
+  <div id="plano"></div>
+
+  <h2>Pedidos de ajuda</h2>
+  <div id="ajuda"></div>
+
+  <details><summary>Como ler os números</summary><ul>
+    <li><b>Frente em atenção:</b> fez menos de 90% do que deveria até hoje.</li>
+    <li><b>Maior gargalo:</b> a taxa que renderia mais receita se estivesse na meta, com o volume atual.</li>
+    <li><b>Piorando ou melhorando:</b> mês atual contra a média dos três anteriores, com folga de 10%.</li>
+    <li><b>Prioridade:</b> o maior desvio em reais, não o pior percentual.</li>
+  </ul></details>
+</main>
+<div class="aviso" id="aviso" hidden role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB='https://kngsracetmwrpqueqsoj.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtuZ3NyYWNldG13cnBxdWVxc29qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyMDM4MTgsImV4cCI6MjEwMzc3OTgxOH0.orP3sqwKrQZqotGC02ap8h1lH_xxtMIyt2yyqyG13Sk';
+const db=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+const $=(s)=>document.querySelector(s);
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e;};
+let itens=[],semana,gravando=0,leitura=0;
+
+// quartas-feiras: a atual/próxima, 8 anteriores e a seguinte
+const iso=(d)=>d.toLocaleDateString('sv-SE');
+const br=(s)=>s.split('-').reverse().slice(0,2).join('/');
+function semanas(){const d=new Date();d.setHours(12);d.setDate(d.getDate()+((3-d.getDay()+7)%7));
+  const prox=iso(d),l=[];for(let i=-8;i<=1;i++){const x=new Date(d);x.setDate(x.getDate()+7*i);l.push(iso(x));}return{prox,l:l.reverse()};}
+
+function avisar(t){const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(a.t);a.t=setTimeout(()=>a.hidden=true,7000);}
+async function gravar(q){gravando++;try{const{error}=await q();if(error)throw error;return true;}
+  catch(e){avisar('Não foi salvo: '+(e.message||'sem conexão'));return false;}finally{gravando--;}}
+async function carregar(forcar){
+  const n=++leitura;
+  const{data,error}=await db.from('comite_itens').select('*').eq('apagado',false).order('ordem');
+  if(error){avisar('Não consegui atualizar: '+error.message);return;}
+  if(n!==leitura||(!forcar&&(gravando||ocupado())))return;
+  const novo=JSON.stringify(data);if(!forcar&&novo===carregar.ult)return;carregar.ult=novo;itens=data;desenhar();
+}
+const ocupado=()=>['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&document.activeElement.id!=='sem';
+
+function campo(item,c){
+  const v=item.dados[c.k]||'';
+  let i;
+  if(c.tipo==='select'){i=el('select');c.op.forEach((o)=>i.append(el('option',{value:o[0],textContent:o[1]})));}
+  else if(c.tipo==='date')i=el('input',{type:'date'});
+  else{i=el('textarea',{rows:1});i.addEventListener('input',()=>ajusta(i));}
+  i.value=v;i.setAttribute('aria-label',c.n);
+  i.addEventListener('change',async()=>{const val=i.value;item.dados[c.k]=val;
+    await gravar(()=>db.rpc('comite_set',{p_id:item.id,p_campo:c.k,p_valor:val}));calculos();});
+  return i;
+}
+const ajusta=(t)=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
+const num=(s)=>{if(!s)return null;const n=Number(String(s).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return Number.isFinite(n)?n:null;};
+const fmt=(n)=>n==null?'—':n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+
+function tabela(alvo,secao,cols,linhas,novaSemana,calc=[]){
+  const t=el('table'),hr=el('tr');[...cols.map((c)=>c.n),...calc.map((c)=>c.n),''].forEach((n)=>hr.append(el('th',{textContent:n})));
+  t.append(el('thead',{},hr));const b=el('tbody');
+  for(const it of linhas){const tr=el('tr');tr.dataset.id=it.id;
+    cols.forEach((c)=>{const td=el('td',{},campo(it,c));if(c.w)td.style.width=c.w;tr.append(td);});
+    calc.forEach((c)=>{const td=el('td',{style:'padding:9px 8px;white-space:nowrap'});td.calc=()=>c.f(it.dados);tr.append(td);});
+    const x=el('button',{type:'button',textContent:'×',title:'Remover linha'});x.setAttribute('aria-label','Remover linha');
+    x.onclick=async()=>{if(!confirm('Remover esta linha?'))return;if(await gravar(()=>db.from('comite_itens').update({apagado:true}).eq('id',it.id)))carregar(true);};
+    tr.append(el('td',{className:'x'},x));b.append(tr);}
+  t.append(b);
+  const mais=el('button',{type:'button',className:'mais',textContent:'+ Adicionar linha'});
+  mais.onclick=async()=>{if(await gravar(()=>db.from('comite_itens').insert({secao,semana:novaSemana,dados:{}})))carregar(true);};
+  $(alvo).replaceChildren(el('div',{className:'tab'},t),mais);
+}
+
+const PREV=[['meta','Meta do mês (R$)'],['dias','Dias úteis do mês'],['passados','Dias úteis passados'],['realizado','Realizado (R$)'],['previsao','Previsão de fechamento (R$)']];
+function previsao(){
+  const it=itens.find((i)=>i.secao==='prev'&&i.semana===semana);
+  const caixas=PREV.map(([k,n])=>{const i=el('input',{inputMode:'decimal',id:'p-'+k,value:it?.dados[k]||''});
+    i.addEventListener('change',()=>salvaPrev(k,i.value));return el('div',{className:'cx'},el('label',{textContent:n,htmlFor:'p-'+k}),i);});
+  const saida=(id,n)=>el('div',{className:'cx',id},el('label',{textContent:n}),el('output',{textContent:'—'}));
+  $('#prev').replaceChildren(...caixas,saida('c-dev','Deveria estar hoje'),saida('c-desv','Desvio até hoje'),saida('c-pct','Previsão sobre a meta'));
+}
+async function salvaPrev(k,v){
+  let it=itens.find((i)=>i.secao==='prev'&&i.semana===semana);
+  if(!it){const s=semana;gravando++;
+    const{data}=await db.from('comite_itens').insert({secao:'prev',semana:s,dados:{}}).select().single();
+    it=data||(await db.from('comite_itens').select('*').eq('secao','prev').eq('semana',s).maybeSingle()).data;gravando--;
+    if(!it)return avisar('Não foi salvo.');if(!itens.some((i)=>i.id===it.id))itens.push(it);}
+  it.dados[k]=v;await gravar(()=>db.rpc('comite_set',{p_id:it.id,p_campo:k,p_valor:v}));calculos();
+}
+function calculos(){
+  const d=itens.find((i)=>i.secao==='prev'&&i.semana===semana)?.dados||{};
+  const m=num(d.meta),du=num(d.dias),p=num(d.passados),r=num(d.realizado),pv=num(d.previsao);
+  const dev=m!=null&&du&&p!=null?m*p/du:null,desv=dev!=null&&r!=null?r-dev:null;
+  const set=(id,t,neg)=>{const c=$(id);if(!c)return;c.querySelector('output').textContent=t;c.classList.toggle('neg',!!neg);};
+  set('#c-dev',dev==null?'—':'R$ '+fmt(Math.round(dev)));
+  set('#c-desv',desv==null?'—':'R$ '+fmt(Math.round(desv)),desv<0);
+  set('#c-pct',m&&pv!=null?fmt(100*pv/m)+'%':'—',m&&pv!=null&&pv<m);
+  document.querySelectorAll('td').forEach((td)=>{if(td.calc)td.textContent=td.calc();});
+}
+
+function desenhar(){
+  const da=(s)=>itens.filter((i)=>i.secao===s),sm=(s)=>da(s).filter((i)=>i.semana===semana);
+  const todos=da('todos').filter((i)=>i.semana<=semana&&(i.semana===semana||i.dados.status!=='feito'||i.dados.feito_em>=semana));
+  tabela('#todos','todos',[{k:'dono',n:'Responsável',w:'14%'},{k:'entrega',n:'Entrega',w:'30%'},{k:'objetivo',n:'Objetivo',w:'26%'},{k:'prazo',n:'Prazo',tipo:'date'},
+    {k:'status',n:'Status',tipo:'select',op:[['','—'],['feito','Feito'],['andamento','Em andamento'],['nao','Não feito']]}],todos,semana);
+  // guarda em qual reunião o to-do foi concluído
+  document.querySelectorAll('#todos select').forEach((s)=>s.addEventListener('change',()=>{const id=s.closest('tr').dataset.id;
+    gravar(()=>db.rpc('comite_set',{p_id:id,p_campo:'feito_em',p_valor:s.value==='feito'?semana:''}));}));
+  tabela('#pautas','pautas',[{k:'quem',n:'Quem trouxe',w:'15%'},{k:'assunto',n:'Assunto',w:'40%'},{k:'decisao',n:'Decisão',w:'40%'}],sm('pautas'),semana);
+  previsao();
+  tabela('#frentes','frentes',[{k:'frente',n:'Frente',w:'20%'},{k:'acompanhar',n:'O que acompanhar',w:'50%'},{k:'dono',n:'Dono',w:'26%'}],da('frentes'),null);
+  const pct=(d)=>{const a=num(d.deveria),r=num(d.realizado);return a&&r!=null?fmt(100*r/a)+'%':'—';};
+  const dif=(d)=>{const a=num(d.deveria),r=num(d.realizado);return a!=null&&r!=null?fmt(r-a):'—';};
+  tabela('#numeros','numeros',[{k:'frente',n:'Frente',w:'12%'},{k:'indicador',n:'Indicador',w:'14%'},{k:'deveria',n:'Deveria estar'},{k:'realizado',n:'Realizado'},{k:'previsao',n:'Previsão'},{k:'meta',n:'Meta'},{k:'causa',n:'Causa do desvio',w:'24%'}],
+    sm('numeros'),semana,[{n:'%',f:pct},{n:'Desvio',f:dif}]);
+  tabela('#plano','plano',[{k:'dono',n:'Dono',w:'15%'},{k:'acao',n:'Ação',w:'40%'},{k:'efeito',n:'Efeito esperado',w:'28%'},{k:'inicio',n:'Começa em',tipo:'date'}],sm('plano'),semana);
+  tabela('#ajuda','ajuda',[{k:'quem',n:'Quem precisa ajudar',w:'18%'},{k:'oque',n:'O quê',w:'32%'},{k:'paraque',n:'Para quê',w:'32%'},{k:'ate',n:'Até quando',tipo:'date'}],sm('ajuda'),semana);
+  calculos();document.querySelectorAll('td textarea').forEach(ajusta);
+}
+
+function telaEntrar(msg){$('#app').hidden=true;$('#entrar').hidden=false;if(msg)$('#msg').textContent=msg;}
+$('#go').onclick=async()=>{
+  // o Google volta pela raiz do site, que manda de volta para /comite/
+  try{['liga_admin','metas_admin','liga2_admin'].forEach((k)=>sessionStorage.removeItem(k));sessionStorage.setItem('comite_login','1');}catch(e){}
+  const{error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}});
+  if(error)telaEntrar('Erro: '+error.message);
+};
+$('#sair').onclick=async(e)=>{e.preventDefault();await db.auth.signOut();location.reload();};
+(async()=>{
+  const{data}=await db.auth.getSession();
+  if(!data.session)return telaEntrar();
+  try{sessionStorage.removeItem('comite_login');}catch(e){}
+  const email=data.session.user.email||'';
+  if(!/@(pronix\.com\.br|vdvgroup\.com\.br)$/i.test(email)){await db.auth.signOut();return telaEntrar('A conta '+email+' não tem acesso. Use o e-mail da Pronix ou do VDV Group.');}
+  history.replaceState(null,'',location.pathname);
+  $('#eu').textContent=email;$('#app').hidden=false;
+  const s=semanas();semana=s.prox;
+  s.l.forEach((w)=>$('#sem').append(el('option',{value:w,textContent:br(w)+'/'+w.slice(0,4)})));
+  $('#sem').value=semana;$('#sem').onchange=(e)=>{semana=e.target.value;desenhar();};
+  await carregar(true);
+  setInterval(()=>{if(!document.hidden&&!gravando&&!ocupado())carregar();},5000);
+})();
+</script>
+</body>
+</html>

@@ -1047,6 +1047,7 @@ function downloadCSV(C) {
 /* ================= BOOT ================= */
 function boot() {
   let flag = false; try { flag = sessionStorage.getItem('liga_admin') === '1'; } catch (e) {}
+  try { if (sessionStorage.getItem('comite_login') === '1' && /access_token|error_description/.test(location.hash)) { location.replace('/comite/' + location.hash); return; } } catch (e) {}
   // login do painel Metas Águias (/metas/) volta pela raiz do site: manda de volta para /metas/ com o token
   try { if (sessionStorage.getItem('metas_admin') === '1' && /access_token|error_description/.test(location.hash)) { location.replace('/metas/' + location.hash); return; } } catch (e) {}
 try { if (sessionStorage.getItem('liga2_admin') === '1' && /access_token|error_description/.test(location.hash)) { location.replace('/liga2/' + location.hash); return; } } catch (e) {}
