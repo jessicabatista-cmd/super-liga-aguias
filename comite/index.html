@@ -46,7 +46,7 @@ li{margin:6px 0 0 18px}
 .entrar img{height:44px}.entrar button{width:100%;margin-top:18px;padding:12px}
 [hidden]{display:none!important}
 @media(max-width:700px){.agenda{grid-template-columns:repeat(2,1fr)}h1{font-size:30px}table{min-width:680px}}
-.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.passos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
 .passos button{display:flex;gap:10px;align-items:center;text-align:left;padding:11px 12px;font-size:14px;line-height:1.2}
 .passos b{flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--suave)}
 .passos small{display:block;font-weight:400;font-size:12px;color:var(--apoio)}
@@ -54,7 +54,7 @@ li{margin:6px 0 0 18px}
 .passos button[aria-current=step] b{background:var(--am)}
 .titulo{font-size:34px;margin:30px 0 6px;border:0;padding:0}
 .lead{color:var(--apoio);font-size:17px}
-.it{display:grid;grid-template-columns:140px minmax(0,1fr) 110px auto 34px;gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--fio)}
+.it{display:grid;grid-template-columns:120px minmax(0,1fr) 100px auto 34px;gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--fio)}
 .it:first-child{margin-top:16px}
 .it .d{font-weight:700}.it .o{color:var(--apoio);font-size:13.5px;margin-top:3px}
 .it small{display:block;color:var(--apoio);font-size:12px}
@@ -91,7 +91,35 @@ h3{font:700 18px Oswald,sans-serif;text-transform:uppercase}
 .prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
 .cx{border:1px solid var(--fio);padding:8px 10px}.cx label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--apoio)}
 .cx textarea,.cx input,.cx select{width:100%;border:0;resize:none;overflow:hidden;padding:4px 0;line-height:1.3}
-@media(max-width:760px){.passos{grid-template-columns:repeat(2,1fr)}.titulo{font-size:27px}.duo{grid-template-columns:1fr}
+#todos-ant .it,#todos-novos .it{grid-template-columns:86px 110px minmax(0,1fr) 90px auto 34px}
+.crono{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:var(--apoio)}
+.crono b{font:700 24px Oswald,sans-serif;color:var(--tinta)}.crono.estourou b{color:var(--erro)}.crono button{font-size:13px;padding:6px 10px}
+.folha{border:1px solid var(--fio);padding:18px 16px;margin-top:20px}.folha>h3{text-align:center;margin-bottom:6px}
+.folha>.nota{text-align:center}
+.prevb{position:relative;margin:58px 0 52px;height:44px;background:var(--suave)}
+.prevb i{position:absolute;left:0;top:0;bottom:0}.prevb .pv{background:repeating-linear-gradient(45deg,#d9d5cd 0 6px,#ebe8e2 6px 12px)}.prevb .rz{background:var(--tinta)}
+.prevb span{position:absolute;white-space:nowrap;font-size:12px;text-align:center;color:var(--apoio);transform:translateX(-50%)}
+.prevb span b{display:block;font:700 18px Oswald,sans-serif;color:var(--tinta)}
+.prevb .mk{top:-8px;bottom:-8px;background:var(--erro)}
+.fr{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:14px;align-items:center;margin-top:12px}
+.fr small{display:block;color:var(--apoio);font-size:12px}
+.fr .trilho{position:relative;height:28px}.fr .trilho i{position:absolute;left:0;top:0;bottom:0;background:#6E7486;color:#fff;font:700 13px/28px Archivo,sans-serif;font-style:normal;text-align:right;padding-right:8px;white-space:nowrap}
+.fr .trilho i.tot{background:var(--tinta)}.fr .trilho i.pior{background:#C8561B}
+.fr .trilho::after{content:"";position:absolute;left:83.33%;top:-7px;bottom:-7px;border-left:1px dashed var(--apoio)}
+.frentes-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
+.frentes-nav button{text-align:center;line-height:1.3}.frentes-nav small{display:block;font-weight:400;font-size:12px;color:var(--apoio)}
+.frentes-nav button[aria-pressed=true]{border-color:var(--tinta);box-shadow:inset 0 -3px 0 var(--am)}
+.mtd th,.mtd td{text-align:center;white-space:normal;padding-left:3px;padding-right:3px}.mtd th:first-child,.mtd td:first-child{text-align:left;padding-left:8px;font-weight:700}
+.mtd thead tr:first-child th{background:var(--suave);border-bottom:2px solid #fff}
+.mtd td input{text-align:center;min-width:64px;border-color:var(--fio);background:#FFFBEA}
+.graf{width:100%;height:auto;display:block}.graf text{font:12px Archivo,sans-serif;fill:var(--apoio)}
+.semhist{display:grid;grid-template-columns:repeat(12,minmax(56px,1fr));gap:4px;overflow-x:auto;margin-top:8px}
+.semhist label{font-size:11px;color:var(--apoio);text-align:center}.semhist input{width:100%;text-align:center;padding:5px 2px}
+.causa{display:flex;height:34px;margin:10px 0}.causa div{display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:700;color:#fff;background:#6E7486;min-width:40px}
+.causa div:nth-child(2n){background:#C8561B}
+.ler{width:100%;margin-top:6px;padding:8px;min-height:60px;resize:vertical}
+@media(max-width:760px){.frentes-nav{grid-template-columns:repeat(2,1fr)}.fr{grid-template-columns:110px minmax(0,1fr)}.fr>:last-child{grid-column:1/-1}
+#todos-ant .it,#todos-novos .it{grid-template-columns:minmax(0,1fr) auto}.passos{grid-template-columns:repeat(2,1fr)}.titulo{font-size:27px}.duo{grid-template-columns:1fr}
 .it{grid-template-columns:minmax(0,1fr) auto}.it .d,.it .e,.it .bts{grid-column:1/-1!important}
 .linha{grid-template-columns:1fr 1fr}.linha>:nth-child(-n+2){grid-column:1/-1}.num{text-align:left}}
 </style>
@@ -110,29 +138,35 @@ h3{font:700 18px Oswald,sans-serif;text-transform:uppercase}
   <p class="sub">Toda quarta, das 14h às 15h30. O que você digita é salvo sozinho e aparece para os outros em poucos segundos.</p>
   <div class="semana"><label for="sem">Reunião de</label><select id="sem"></select></div>
   <nav class="passos" aria-label="Pauta da reunião">
-    <button type="button" data-vai="passo1"><b>1</b><span>To-dos da semana passada<small>10 min</small></span></button>
-    <button type="button" data-vai="passo2"><b>2</b><span>Pautas<small>15 min</small></span></button>
-    <button type="button" data-vai="passo3"><b>3</b><span>Métricas<small>55 min</small></span></button>
-    <button type="button" data-vai="passo4"><b>4</b><span>To-dos da próxima semana<small>10 min</small></span></button>
+    <button type="button" data-vai="passo1"><b>1</b><span>To-dos da semana anterior<small>10 min</small></span></button>
+    <button type="button" data-vai="passo2"><b>2</b><span>Pautas<small>10 min</small></span></button>
+    <button type="button" data-vai="passo3"><b>3</b><span>Previsão do mês<small>10 min</small></span></button>
+    <button type="button" data-vai="passo4"><b>4</b><span>Números por frente<small>10 min cada</small></span></button>
+    <button type="button" data-vai="passo5"><b>5</b><span>To-dos<small>5 min</small></span></button>
   </nav>
+  <div class="crono" id="crono"><span id="crono-nome"></span><b id="crono-t">00:00</b><button type="button" id="crono-go">Começar</button><button type="button" id="crono-zera">Zerar</button></div>
 
   <section class="passo" id="passo1">
-    <h2 class="titulo">To-dos da semana passada</h2>
+    <h2 class="titulo">To-dos da semana anterior</h2>
+    <p class="nota">Cada to-do diz quando nasceu, de quem é, o que entregar (com a evidência) e até quando.</p>
     <p class="lead" id="placar-todos"></p>
     <div id="todos-ant"></div>
   </section>
 
   <section class="passo" id="passo2" hidden>
     <h2 class="titulo">Pautas</h2>
-    <p class="lead">Cada pauta sai decidida ou vira to-do</p>
+    <p class="lead">Só o que foi listado, com a decisão esperada. Cada pauta sai decidida ou vira to-do.</p>
     <div id="pautas"></div>
-    <form class="fm" id="f-pauta"><label>Quem trouxe<input name="quem" required maxlength="60" list="lideres"></label><label class="g">Assunto<input name="assunto" required maxlength="300"></label><button>Adicionar pauta</button></form>
+    <form class="fm" id="f-pauta"><label>Quem trouxe<input name="quem" required maxlength="60" list="lideres"></label><label class="g">Assunto<input name="assunto" required maxlength="300"></label><label class="g">Decisão esperada<input name="esperada" maxlength="300"></label><button>Adicionar pauta</button></form>
   </section>
 
   <section class="passo" id="passo3" hidden>
     <p class="nota" id="ate" style="margin-top:24px"></p>
     <h2 class="titulo" id="manchete" style="margin-top:4px"></h2>
     <p class="lead" id="sub-manchete"></p>
+    <div class="folha"><h3>Previsão do mês: o número mais importante do comitê</h3><div id="barra-prev"></div>
+      <p class="nota">Primeiro, como estamos até hoje. Depois, onde vamos chegar. Previsão = realizado + adicional previsto.</p></div>
+    <div class="folha"><h3>Onde cada frente vai fechar o mês</h3><div id="fecha-frentes"></div><p class="nota" id="fecha-frase" style="margin-top:14px"></p></div>
     <div class="lh"><h3>Quem está em dia e quem está atrasado</h3>
       <div class="leg"><span><i class="k-feito"></i>Já feito</span><span><i class="k-atraso"></i>Atrasado hoje</span><span><i class="k-extra"></i>Adiantado</span><span><i class="k-resto"></i>Resto do mês</span><span><i class="k-mk"></i>Onde deveria estar</span></div></div>
     <div id="linhas"></div>
@@ -159,14 +193,25 @@ h3{font:700 18px Oswald,sans-serif;text-transform:uppercase}
   </section>
 
   <section class="passo" id="passo4" hidden>
-    <h2 class="titulo">To-dos da próxima semana</h2>
-    <p class="lead">Canais em atenção que precisam de um plano: <b id="atencao"></b></p>
+    <h2 class="titulo">Números por frente: 10 minutos para cada uma</h2>
+    <p class="nota">O dono preenche a folha da frente antes da reunião: números, leitura, pedido de ajuda e plano.</p>
+    <nav class="frentes-nav" id="frentes-nav" aria-label="Frentes"></nav>
+    <div class="folha"><h3>A tabela: como estamos hoje e onde vamos chegar</h3><div class="tab" id="f-tabela"></div>
+      <p class="nota">Números digitados, nunca em print · Sempre da mesma fonte · Campos amarelos são para preencher</p></div>
+    <div class="folha"><h3>Histórico: as últimas 12 semanas, semana a semana</h3><div id="f-graf"></div><div id="f-hist"></div></div>
+    <div class="folha"><h3>A consideração separa o desvio pela causa</h3><div id="f-causa-barra"></div><div id="f-causa"></div>
+      <label class="nota" for="f-leitura" style="display:block;margin-top:14px">Leitura do dono: o que aprendeu, o que acertou, o que errou</label><textarea class="ler" id="f-leitura"></textarea></div>
+    <div class="folha"><h3>Pedido de ajuda: quem, o quê e até quando</h3><div id="ajuda"></div><p class="nota">O pedido chega escrito antes da reunião. No comitê, ele vira decisão.</p></div>
+    <div class="folha"><h3>Plano da semana: cada ação com o efeito esperado</h3><div id="plano"></div></div>
+  </section>
+
+  <section class="passo" id="passo5" hidden>
+    <h2 class="titulo">O que foi combinado vira to-do</h2>
+    <p class="lead">Dono, entrega com evidência e prazo. A próxima reunião começa por aqui.</p>
+    <p class="nota">Canais em atenção que precisam de um plano: <b id="atencao"></b></p>
+    <div id="viram"></div>
     <div id="todos-novos"></div>
-    <form class="fm" id="f-todo"><label>Responsável<input name="dono" required maxlength="60" list="lideres"></label><label class="g">O que entregar<input name="entrega" required maxlength="300"></label><label class="g">Objetivo principal<input name="objetivo" required maxlength="300"></label><label>Prazo<input name="prazo" type="date" required></label><button>Adicionar to-do</button></form>
-    <h2>Plano da semana <small>cada ação diz qual número deve mudar</small></h2>
-    <div id="plano"></div>
-    <h2>Pedidos de ajuda</h2>
-    <div id="ajuda"></div>
+    <form class="fm" id="f-todo"><label>Responsável<input name="dono" required maxlength="60" list="lideres"></label><label class="g">O que entregar, já dizendo a evidência<input name="entrega" required maxlength="300"></label><label class="g">Objetivo (opcional)<input name="objetivo" maxlength="300"></label><label>Prazo<input name="prazo" type="date" required></label><button>Adicionar to-do</button></form>
   </section>
   <datalist id="lideres"><option value="Hugo"><option value="Guilherme"><option value="Giovane"><option value="Junior"><option value="Cauã"><option value="Renata"><option value="Ewerton"><option value="Jéssica"></datalist>
 </main>
@@ -213,7 +258,7 @@ const ajusta=(t)=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';};
 const num=(s)=>{if(s==null||!/\d/.test(s))return null;const t=String(s).toLowerCase(),m=/\d\s*mil\b/.test(t)?1e3:/\d\s*mi\b|milh/.test(t)?1e6:1;
   const n=Number(t.replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return Number.isFinite(n)?n*m:null;};
 
-function tabela(alvo,secao,cols,linhas,novaSemana){
+function tabela(alvo,secao,cols,linhas,novaSemana,base={}){
   const t=el('table'),hr=el('tr');[...cols.map((c)=>c.n),''].forEach((n)=>hr.append(el('th',{textContent:n})));
   t.append(el('thead',{},hr));const b=el('tbody');
   for(const it of linhas){const tr=el('tr');tr.dataset.id=it.id;
@@ -223,7 +268,7 @@ function tabela(alvo,secao,cols,linhas,novaSemana){
     tr.append(el('td',{className:'x'},x));b.append(tr);}
   t.append(b);
   const mais=el('button',{type:'button',className:'mais',textContent:'+ Adicionar linha'});
-  mais.onclick=async()=>{if(await gravar(()=>db.from('comite_itens').insert({secao,semana:novaSemana,dados:{}})))carregar(true);};
+  mais.onclick=async()=>{if(await gravar(()=>db.from('comite_itens').insert({secao,semana:novaSemana,dados:base})))carregar(true);};
   $(alvo).replaceChildren(el('div',{className:'tab'},t),mais);
 }
 
@@ -238,11 +283,13 @@ const info=()=>sm('info')[0]?.dados||{};
 const doCanal=(c)=>sm('placar').find((i)=>i.dados.canal===c)?.dados||{};
 
 function calcular(){
-  const l=CANAIS.map(([c,titulo,indicador,nome,u])=>{const d=doCanal(c),meta=num(d.meta),real=num(d.realizado),dev=num(d.deveria);
+  const dp=num(info().du_passados),dm=num(info().du_mes);
+  const l=CANAIS.map(([c,titulo,indicador,nome,u])=>{const d=doCanal(c),meta=num(d.meta),real=num(d.realizado),dev=num(d.deveria)??(meta>0&&dp>0&&dm>0?meta*dp/dm:null),adic=num(d.adicional);
     const ok=meta>0&&dev>0&&real!=null;
-    return{c,titulo,indicador,nome,u,d,meta,real,dev,ok,desvio:ok?real-dev:null,ritmo:ok?real/dev:null,proj:ok?real*meta/dev:null,fecha:ok?100*real/dev:null,esp:meta>0&&dev>0?dev/meta:null};});
+    const proj=adic!=null&&real!=null?real+adic:ok?real*meta/dev:null;
+    return{c,titulo,indicador,nome,u,d,meta,real,dev,adic,ok,desvio:ok?real-dev:null,ritmo:ok?real/dev:null,proj,peloRitmo:adic==null,fecha:meta>0&&proj!=null?100*proj/meta:null,esp:meta>0&&dev>0?dev/meta:null};});
   const r=l.filter((x)=>x.u==='R$'&&x.ok),soma=(k)=>r.reduce((a,x)=>a+x[k],0);
-  return{l,total:r.length?{n:r.length,meta:soma('meta'),proj:soma('proj'),fecha:100*soma('proj')/soma('meta')}:null};
+  return{l,total:r.length?{n:r.length,meta:soma('meta'),real:soma('real'),dev:soma('dev'),proj:soma('proj'),ritmo:r.filter((x)=>x.peloRitmo).map((x)=>x.nome),fecha:100*soma('proj')/soma('meta')}:null};
 }
 const taxas=()=>sm('taxa').map((i)=>{const d=i.dados;return{...d,c:d.canal,u:d.unidade||'',atual:num(d.atual),meta:num(d.meta),base:num(d.base),feitos:num(d.feitos),valor:num(d.valor)};}).filter((t)=>NOME[t.c]);
 
@@ -291,7 +338,8 @@ function painel(){
   const h=$('#manchete'),mes=i.mes||'o mês';
   if(total){h.replaceChildren('Nesse ritmo, '+mes+' fecha em ',el('span',{className:total.fecha>=99.5?'pos':'neg',textContent:nf(total.fecha)+'%'}),' da meta');
     $('#sub-manchete').textContent=din(total.proj)+' de '+din(total.meta)+', somando os canais de receita'+(total.n<3?' ('+total.n+' de 3 preenchidos)':'');}
-  else{h.textContent='Faltam os números desta semana';$('#sub-manchete').textContent='Abra "Atualizar os números desta semana", no fim desta aba.';}
+  else{h.textContent='Faltam os números desta semana';$('#sub-manchete').textContent='Preencha na parte 4 ou em "Atualizar os números desta semana", no fim desta aba.';}
+  previsao(l,total);folhas.forEach((f)=>f());
   const donos=Object.fromEntries(da('frentes').map((f)=>[f.dados.frente,f.dados.dono]));
   $('#linhas').replaceChildren(...l.map((x)=>{const meio=el('div');if(x.ok)meio.append(...faixa(x));meio.append(el('p',{textContent:porque(x,tx)||'Sem dados desta semana.'}));
     const cls=x.ok?(x.ritmo>=.995?'pos':'neg'):'';
@@ -314,6 +362,134 @@ function painel(){
   const at=l.filter((x)=>x.ok&&x.ritmo<.9).map((x)=>x.nome);
   $('#atencao').textContent=at.length?at.join(', '):l.some((x)=>x.ok)?'nenhum nesta semana':'faltam os números';
 }
+
+function previsao(l,t){
+  const alvo=$('#barra-prev');
+  if(!t){alvo.replaceChildren(vazio('Faltam meta, realizado e deveria estar dos canais de receita.'));$('#fecha-frentes').replaceChildren();$('#fecha-frase').textContent='';return;}
+  const max=Math.max(t.meta,t.proj,t.real,t.dev),p=(v)=>100*v/max,b=el('div',{className:'prevb'});
+  const barra=(cls,v)=>{const i=el('i',{className:cls});i.style.width=p(v)+'%';b.append(i);};
+  barra('pv',t.proj);barra('rz',t.real);
+  const marca=(rot,v,acima)=>{const s=el('span',{},rot,el('b',{textContent:din(v)}));s.style.left=Math.min(92,Math.max(9,p(v)))+'%';s.style[acima?'bottom':'top']='52px';b.append(s);};
+  marca('realizado até hoje',t.real,false);marca('deveria estar hoje',t.dev,true);marca('previsão de fechamento',t.proj,false);
+  const m=el('span',{},'meta do mês',el('b',{textContent:din(t.meta)}));m.style.right='0';m.style.transform='none';m.style.bottom='52px';
+  if(p(t.dev)>80)m.style.bottom='96px';
+  const mk=el('div',{className:'mk'});mk.style.left=p(t.dev)+'%';b.append(mk,m);
+  alvo.replaceChildren(b,...(t.ritmo.length?[el('p',{className:'nota',textContent:'Sem adicional previsto (projetado pelo ritmo): '+t.ritmo.join(', ')+'.'})]:[]));
+  const r=l.filter((x)=>x.u==='R$'&&x.ok),gap=(x)=>x.meta-x.proj,pior=r.slice().sort((a,b)=>gap(b)-gap(a))[0];
+  const linha=(nome,proj,meta,cls)=>{const pc=100*proj/meta,i=el('i',{className:cls,textContent:nf(pc,1)+'%'});i.style.width=Math.min(100,pc/1.2)+'%';
+    return el('div',{className:'fr'},el('div',{},el('b',{textContent:nome}),el('small',{textContent:fmt(proj,'R$')+' de '+fmt(meta,'R$')})),el('div',{className:'trilho'},i),
+      el('b',{className:proj>=meta?'pos':'neg',textContent:(proj>=meta?'+ ':'- ')+din(Math.abs(meta-proj))}));};
+  $('#fecha-frentes').replaceChildren(linha('Receita total',t.proj,t.meta,'tot'),...r.map((x)=>linha(x.nome,x.proj,x.meta,x===pior&&gap(x)>0?'pior':'')));
+  $('#fecha-frase').textContent=gap(pior)>0?'O maior desvio em R$ está em '+pior.nome+' ('+din(gap(pior))+'). É onde gastar mais tempo da reunião, pelo valor e não pelo percentual.':'Nenhuma frente de receita fecha abaixo da meta.';
+}
+
+// parte 4: a folha de cada frente
+let frente='mkt',folhas=[];
+const semanasAte=(fim,n)=>Array.from({length:n},(_,i)=>{const d=new Date(fim+'T12:00');d.setDate(d.getDate()-7*(n-1-i));return iso(d);});
+const hist=(s,c)=>itens.find((i)=>i.secao==='numeros'&&i.semana===s&&i.dados.tipo==='hist'&&i.dados.canal===c);
+const campoNum=(valor,rotulo,aoMudar)=>{const i=el('input',{value:valor||'',inputMode:'decimal'});i.setAttribute('aria-label',rotulo);i.addEventListener('change',()=>aoMudar(i.value));return i;};
+async function salvaHist(s,c,k,v){
+  let it=hist(s,c);gravando++;
+  try{if(!it){const chave='hist'+s+c;it=await(criando[chave]||=db.from('comite_itens').insert({secao:'numeros',semana:s,dados:{tipo:'hist',canal:c}}).select().single().then(({data})=>{if(data)itens.push(data);return data;}).finally(()=>delete criando[chave]));}}
+  finally{gravando--;}
+  if(!it)return avisar('Não foi salvo.');
+  it.dados[k]=v;await gravar(()=>db.rpc('comite_set',{p_id:it.id,p_campo:k,p_valor:v}));painel();
+}
+function folhaFrente(){
+  folhas=[];
+  const c=frente,[,titulo,indicador,nome,u]=CANAIS.find((x)=>x[0]===c),donos=Object.fromEntries(da('frentes').map((f)=>[f.dados.frente,f.dados.dono]));
+  $('#frentes-nav').replaceChildren(...CANAIS.map(([k,t,,n])=>{const b=el('button',{type:'button'},n,el('small',{textContent:(donos[t]||'definir dono')+' · 10 min'}));
+    b.setAttribute('aria-pressed',String(k===c));b.onclick=()=>{frente=k;folhaFrente();folhas.forEach((f)=>f());ajustaTudo();cronoZera();};return b;}));
+
+  // tabela MTD
+  const cab1=el('tr',{},el('th'),el('th',{colSpan:4,textContent:'Até hoje'}),el('th',{colSpan:4,textContent:'No mês'}));
+  const cab2=el('tr',{},...['Indicador','Deveria estar (MTD)','Realizado (MTD)','% do MTD','Desvio vs. MTD','Meta do mês','Previsão de fechamento','Previsão % da meta','Adicional previsto'].map((n)=>el('th',{textContent:n})));
+  const corpo=el('tbody');
+  const linha=(rotulo,entradas,calc)=>{const cel={pct:el('td'),desvio:el('td'),prev:el('td'),pm:el('td')};
+    corpo.append(el('tr',{},el('td',{textContent:rotulo}),el('td',{},entradas.dev),el('td',{},entradas.real),cel.pct,cel.desvio,el('td',{},entradas.meta),cel.prev,cel.pm,el('td',{},entradas.adic)));
+    folhas.push(()=>{const v=calc();
+      cel.pct.textContent=fmt(v.pct,'%');cel.pct.className=v.pct==null?'':v.pct>=99.5?'pos':'neg';
+      cel.desvio.textContent=v.desvio==null?'—':(v.desvio>0?'+':v.desvio<0?'-':'')+fmt(Math.abs(v.desvio),v.u);
+      cel.prev.textContent=fmt(v.prev,v.u);cel.pm.textContent=fmt(v.pm,'%');
+      if(v.dica!=null)entradas.dev.placeholder=v.dica;});};
+  const P=(k,n)=>campoNum(doCanal(c)[k],n+' '+titulo,(v)=>salvaUm('placar',c,k,v));
+  linha(indicador,{dev:P('deveria','Deveria estar'),real:P('realizado','Realizado'),meta:P('meta','Meta'),adic:P('adicional','Adicional previsto')},()=>{
+    const x=calcular().l.find((y)=>y.c===c);
+    return{u,pct:x.ok?100*x.real/x.dev:null,desvio:x.desvio,prev:x.proj,pm:x.fecha,dica:x.dev==null?'':fmt(x.dev,u)};});
+  for(const it of sm('taxa').filter((i)=>i.dados.canal===c&&i.dados.taxa)){
+    const soma=it.dados.acumula==='sim';
+    const T=(k)=>campoNum(it.dados[k],k+' '+it.dados.taxa,async(v)=>{it.dados[k]=v;await gravar(()=>db.rpc('comite_set',{p_id:it.id,p_campo:k,p_valor:v}));painel();});
+    const fixo=el('input',{disabled:true,value:''});
+    const adic=soma?T('adicional'):el('input',{disabled:true});
+    linha(it.dados.taxa,{dev:fixo,real:T('atual'),meta:T('meta'),adic},()=>{
+      const d=it.dados,un=d.unidade||'',at=num(d.atual),mt=num(d.meta),x=calcular().l.find((y)=>y.c===c);
+      const dev=mt==null?null:soma?(x.esp?mt*x.esp:null):mt;
+      const prev=soma?(at==null?null:num(d.adicional)!=null?at+num(d.adicional):x.esp?at/x.esp:null):at;
+      fixo.value=dev==null?'':fmt(dev,un);
+      const razao=(a,b)=>a==null||!b?null:d.melhor==='menor'?(a?100*b/a:null):100*a/b;
+      return{u:un,pct:razao(at,dev),desvio:at==null||dev==null?null:at-dev,prev,pm:razao(prev,mt)};});
+  }
+  const t=el('table',{className:'mtd'},el('thead',{},cab1,cab2),corpo);$('#f-tabela').replaceChildren(t);
+
+  // histórico
+  const sems=semanasAte(semana,12);
+  const metaSem=campoNum(hist(semana,c)?.dados.meta,'Meta da semana '+titulo,(v)=>salvaHist(semana,c,'meta',v));
+  $('#f-hist').replaceChildren(el('div',{className:'semhist'},...sems.map((s)=>el('label',{},br(s),campoNum(hist(s,c)?.dados.feito,indicador+' na semana de '+br(s),(v)=>salvaHist(s,c,'feito',v))))),
+    el('p',{className:'nota'},indicador+' feitos em cada semana. Meta da semana: ',metaSem));
+  folhas.push(()=>grafico(sems,c,u));
+
+  // causa do desvio
+  const causas=da('numeros').filter((i)=>i.semana===semana&&i.dados.tipo==='causa'&&i.dados.canal===c);
+  tabela('#f-causa','numeros',[{k:'qtd',n:'Quanto do desvio',w:'22%'},{k:'causa',n:'Causa (ex.: menos leads, conversão do time)'}],causas,semana,{tipo:'causa',canal:c});
+  folhas.push(()=>{const x=calcular().l.find((y)=>y.c===c),cs=causas.map((i)=>({q:Math.abs(num(i.dados.qtd)||0),n:i.dados.causa||''})).filter((y)=>y.q);
+    const cab=el('p',{},el('b',{textContent:nome+': '}),x.desvio==null?'sem número ainda':fmt(Math.abs(x.desvio),u)+(u?'':' '+indicador)+(x.desvio<0?' abaixo do ritmo':' acima do ritmo'));
+    const soma=cs.reduce((a,y)=>a+y.q,0),b=el('div',{className:'causa'},...cs.map((y)=>{const d=el('div',{textContent:fmt(y.q,u),title:y.n});d.style.flex=y.q+' 1 0';return d;}));
+    const leg=el('div',{className:'leg'},...cs.map((y)=>el('span',{textContent:fmt(y.q,u)+' · '+(y.n||'sem descrição')+' ('+nf(100*y.q/soma)+'%)'})));
+    $('#f-causa-barra').replaceChildren(cab,...(cs.length?[b,leg]:[]));});
+
+  const le=$('#f-leitura');le.value=doCanal(c).porque||'';le.onchange=()=>salvaUm('placar',c,'porque',le.value);
+  tabela('#ajuda','ajuda',[{k:'quem',n:'Quem precisa ajudar',w:'18%'},{k:'oque',n:'O quê',w:'32%'},{k:'paraque',n:'Para quê',w:'32%'},{k:'ate',n:'Até quando',tipo:'date'}],sm('ajuda').filter((i)=>i.dados.canal===c),semana,{canal:c});
+  tabela('#plano','plano',[{k:'dono',n:'Responsável',w:'16%'},{k:'acao',n:'Ação',w:'40%'},{k:'inicio',n:'A partir de',tipo:'date'},{k:'efeito',n:'Efeito esperado no número',w:'26%'}],sm('plano').filter((i)=>i.dados.canal===c),semana,{canal:c});
+}
+function grafico(sems,c,u){
+  const v=sems.map((s)=>num(hist(s,c)?.dados.feito)),metas=sems.map((s)=>num(hist(s,c)?.dados.meta)).filter((x)=>x!=null),meta=metas.at(-1)??null;
+  const tem=v.filter((x)=>x!=null);
+  if(!tem.length){$('#f-graf').replaceChildren(vazio('Preencha as semanas abaixo para ver a linha.'));return;}
+  const todos=meta==null?tem:[...tem,meta],max=Math.max(...todos)*1.12||1,min=Math.max(0,Math.min(...todos)*.8);
+  const X=(i)=>70+i*(900/11),Y=(y)=>230-200*(y-min)/(max-min||1),NS='http://www.w3.org/2000/svg';
+  const g=document.createElementNS(NS,'svg');g.setAttribute('viewBox','0 0 1000 260');g.setAttribute('class','graf');g.setAttribute('role','img');g.setAttribute('aria-label','Histórico de 12 semanas');
+  const add=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;g.append(e);};
+  const mesAtual=sems.findIndex((s)=>s.slice(0,7)===semana.slice(0,7));
+  add('rect',{x:X(mesAtual)-30,y:20,width:X(11)-X(mesAtual)+60,height:215,fill:'#F6F4F1'});add('text',{x:X(11),y:34,'text-anchor':'end'},'mês atual');
+  for(const y of[min,(min+max)/2,max]){add('line',{x1:45,x2:975,y1:Y(y),y2:Y(y),stroke:'#DFDBD4'});add('text',{x:40,y:Y(y)+4,'text-anchor':'end'},fmt(y,u));}
+  if(meta!=null){add('line',{x1:45,x2:975,y1:Y(meta),y2:Y(meta),stroke:'#E0533D','stroke-dasharray':'6 5'});add('text',{x:975,y:Y(meta)-6,'text-anchor':'end'},'meta da semana: '+fmt(meta,u));}
+  let d='',ant=false;v.forEach((y,i)=>{if(y==null){ant=false;return;}d+=(ant?'L':'M')+X(i)+' '+Y(y);ant=true;});
+  add('path',{d,fill:'none',stroke:'#17130D','stroke-width':2.5});
+  v.forEach((y,i)=>{if(y!=null){add('circle',{cx:X(i),cy:Y(y),r:i===11?6:3.5,fill:i===11?'#C8561B':'#17130D'});if(i===11)add('text',{x:X(i),y:Y(y)+22,'text-anchor':'middle'},fmt(y,u));}
+    if(i%2)add('text',{x:X(i),y:254,'text-anchor':'middle'},br(sems[i]));});
+  $('#f-graf').replaceChildren(g);
+}
+
+// parte 5: plano e ajuda aprovados viram to-do
+function viram(){
+  const ja=new Set(sm('todos').map((i)=>i.dados.origem));
+  const l=[...sm('plano').map((i)=>({id:i.id,dono:i.dados.dono,entrega:i.dados.acao,objetivo:i.dados.efeito||'',prazo:i.dados.inicio||''})),
+    ...sm('ajuda').map((i)=>({id:i.id,dono:i.dados.quem,entrega:i.dados.oque,objetivo:i.dados.paraque||'',prazo:i.dados.ate||''}))].filter((x)=>x.entrega&&!ja.has(x.id));
+  $('#viram').replaceChildren(...l.map((x)=>{const b=el('button',{type:'button',textContent:'Virar to-do'});
+    b.onclick=async()=>{b.disabled=true;const{id,...d}=x;if(await gravar(()=>db.from('comite_itens').insert({secao:'todos',semana,dados:{...d,origem:id,status:''}})))carregar(true);};
+    return el('div',{className:'td'},el('div',{},el('b',{textContent:(x.dono||'A definir')+': '}),x.entrega),b);}));
+}
+
+// cronômetro do bloco
+const MIN={passo1:10,passo2:10,passo3:10,passo4:10,passo5:5};
+let atualPasso='passo1',inicio=0,acum=0,rodando=false;
+function cronoVer(){const s=Math.floor((acum+(rodando?Date.now()-inicio:0))/1000),lim=MIN[atualPasso];
+  $('#crono-t').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('#crono-nome').textContent='Bloco de '+lim+' min';$('#crono').classList.toggle('estourou',s>=lim*60);$('#crono-go').textContent=rodando?'Pausar':'Começar';}
+function cronoZera(){acum=0;inicio=Date.now();cronoVer();}
+$('#crono-go').onclick=()=>{if(rodando)acum+=Date.now()-inicio;else inicio=Date.now();rodando=!rodando;cronoVer();};
+$('#crono-zera').onclick=()=>{rodando=false;cronoZera();};
+setInterval(()=>{if(rodando)cronoVer();},500);
 
 // linha única (canal, evento, referência): só é criada quando alguém digita
 const criando={};
@@ -340,8 +516,8 @@ function solto(secao,canal,c){
 }
 const caixas=(alvo,secao,cols)=>$(alvo).replaceChildren(...cols.map((c)=>el('div',{className:'cx'},el('label',{textContent:c.n}),solto(secao,null,c))));
 function edicao(){
-  caixas('#e-info','info',[{k:'ate',n:'Dados até',tipo:'date'},{k:'mes',n:'Mês atual'},{k:'mes1',n:'Mês anterior'},{k:'mes2',n:'2 meses antes'},{k:'mes3',n:'3 meses antes'},{k:'gargalo',n:'Maior gargalo (texto, opcional)'},{k:'oportunidade',n:'Oportunidade (texto, opcional)'}]);
-  const cols=[['meta','Meta'],['realizado','Realizado'],['deveria','Deveria estar'],['m3','3 meses antes'],['m2','2 meses antes'],['m1','Mês anterior'],['porque','Explicação (opcional)']];
+  caixas('#e-info','info',[{k:'ate',n:'Dados até',tipo:'date'},{k:'du_passados',n:'Dias úteis que já passaram'},{k:'du_mes',n:'Dias úteis no mês'},{k:'mes',n:'Mês atual'},{k:'mes1',n:'Mês anterior'},{k:'mes2',n:'2 meses antes'},{k:'mes3',n:'3 meses antes'},{k:'gargalo',n:'Maior gargalo (texto, opcional)'},{k:'oportunidade',n:'Oportunidade (texto, opcional)'}]);
+  const cols=[['meta','Meta'],['realizado','Realizado'],['deveria','Deveria estar'],['adicional','Adicional previsto'],['m3','3 meses antes'],['m2','2 meses antes'],['m1','Mês anterior'],['porque','Explicação (opcional)']];
   $('#e-placar').replaceChildren(el('table',{className:'grade'},el('thead',{},el('tr',{},el('th',{textContent:'Canal'}),...cols.map((c)=>el('th',{textContent:c[1]})))),
     el('tbody',{},...CANAIS.map((c)=>el('tr',{},el('td',{textContent:c[1],style:'padding:9px 8px;font-weight:700'}),...cols.map(([k,n])=>el('td',{},solto('placar',c[0],{k,n}))))))));
   const simnao=[['','Não'],['sim','Sim']];
@@ -361,7 +537,8 @@ async function marcar(it,campos){
 const botoes=(lista,atual,aoClicar)=>el('div',{className:'bts'},...lista.map(([k,n,c])=>{const b=el('button',{type:'button',className:c||'',textContent:n});b.setAttribute('aria-pressed',String(atual===k));b.onclick=()=>aoClicar(atual===k?'':k);return b;}));
 function todo(it){
   const d=it.dados,venceu=d.prazo&&d.prazo<semana&&d.status!=='feito';
-  return el('div',{className:'it'},el('div',{className:'d',textContent:d.dono||'A definir'}),
+  const idade=Math.round((new Date(semana)-new Date(it.semana))/6048e5);
+  return el('div',{className:'it'},el('div',{},el('small',{textContent:'Nasceu'}),el('b',{textContent:br(it.semana),className:idade>1?'neg':''}),el('small',{textContent:idade>0?'há '+idade+(idade>1?' semanas':' semana'):'hoje'})),el('div',{className:'d',textContent:d.dono||'A definir'}),
     el('div',{className:'e'},el('div',{textContent:d.entrega||''}),el('div',{className:'o',textContent:d.objetivo?'Objetivo: '+d.objetivo:''})),
     el('div',{className:venceu?'neg':''},el('small',{textContent:venceu?'Venceu em':'Prazo'}),d.prazo?br(d.prazo):'a definir'),
     botoes([['feito','Feito','feito'],['andamento','Em andamento'],['nao','Não feito','nao']],d.status,(v)=>marcar(it,{status:v,feito_em:v==='feito'?semana:''})),remover(it));
@@ -375,18 +552,17 @@ function listas(){
   const p=sm('pautas');
   $('#pautas').replaceChildren(...(p.length?p.map((it)=>{const d=it.dados,i=el('textarea',{rows:1,value:d.decisao||'',placeholder:'Decisão'});i.setAttribute('aria-label','Decisão');i.style.width='100%';
     i.addEventListener('change',()=>{d.decisao=i.value;gravar(()=>db.rpc('comite_set',{p_id:it.id,p_campo:'decisao',p_valor:i.value}));});
-    return el('div',{className:'it'},el('div',{className:'d',textContent:d.quem||''}),el('div',{className:'e',style:'grid-column:span 2'},el('div',{textContent:d.assunto||'',style:'margin-bottom:6px'}),i),
+    return el('div',{className:'it'},el('div',{className:'d',textContent:d.quem||''}),el('div',{className:'e',style:'grid-column:span 2'},el('div',{textContent:d.assunto||'',style:'margin-bottom:6px'}),el('div',{className:'o',textContent:d.esperada?'Decisão esperada: '+d.esperada:''}),i),
       botoes([['decidida','Decidida','feito'],['todo','Virou to-do']],d.situacao,(v)=>marcar(it,{situacao:v})),remover(it));}):[vazio('Nenhuma pauta enviada para esta reunião.')]));
 }
 function desenhar(){
-  listas();painel();edicao();
-  tabela('#plano','plano',[{k:'dono',n:'Dono',w:'15%'},{k:'acao',n:'Ação',w:'40%'},{k:'efeito',n:'Efeito esperado',w:'28%'},{k:'inicio',n:'Começa em',tipo:'date'}],sm('plano'),semana);
-  tabela('#ajuda','ajuda',[{k:'quem',n:'Quem precisa ajudar',w:'18%'},{k:'oque',n:'O quê',w:'32%'},{k:'paraque',n:'Para quê',w:'32%'},{k:'ate',n:'Até quando',tipo:'date'}],sm('ajuda'),semana);
+  listas();edicao();folhaFrente();painel();viram();
   ajustaTudo();
 }
 const ajustaTudo=()=>document.querySelectorAll('textarea').forEach((t)=>{if(t.offsetParent)ajusta(t);});
 function passo(id){
-  if(!/^passo[1-4]$/.test(id))id='passo1';
+  if(!/^passo[1-5]$/.test(id))id='passo1';
+  if(id!==atualPasso){atualPasso=id;cronoZera();}else cronoVer();
   document.querySelectorAll('.passo').forEach((x)=>x.hidden=x.id!==id);
   document.querySelectorAll('.passos button').forEach((b)=>b.dataset.vai===id?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   ajustaTudo();
@@ -396,7 +572,7 @@ $('#editar').addEventListener('toggle',ajustaTudo);
 function formulario(id,secao,extra){$(id).addEventListener('submit',async(e)=>{e.preventDefault();const f=e.target,dados={...Object.fromEntries(new FormData(f)),...extra};
   if(await gravar(()=>db.from('comite_itens').insert({secao,semana,dados}))){f.reset();document.activeElement?.blur();carregar(true);}});}
 formulario('#f-pauta','pautas',{});formulario('#f-todo','todos',{status:''});
-const inicial=/^#passo[1-4]$/.test(location.hash)?location.hash.slice(1):'passo1';
+const inicial=/^#passo[1-5]$/.test(location.hash)?location.hash.slice(1):'passo1';
 
 function telaEntrar(msg){$('#app').hidden=true;$('#entrar').hidden=false;if(msg)$('#msg').textContent=msg;}
 $('#go').onclick=async()=>{
